@@ -1,5 +1,5 @@
 diff --git a/rc_config.c b/rc_config.c
-index 1692640..3946b10 100644
+index 4946056..3946b10 100644
 --- a/rc_config.c
 +++ b/rc_config.c
 @@ -8,7 +8,6 @@
@@ -10,42 +10,8 @@ index 1692640..3946b10 100644
  #include <linux/sched.h>
  #include <linux/completion.h>
  
-@@ -39,8 +38,8 @@ extern void rc_msg_process_srb(rc_srb_t *);
- 
- struct semaphore rccfg_wait;
- 
--static void 
--rccfg_callback (rc_srb_t *srb) 
-+static void
-+rccfg_callback (rc_srb_t *srb)
- {
- 	up(&rccfg_wait);
- }
-@@ -154,19 +153,19 @@ rccfg_io(struct sg_io_hdr *hdr)
- 		state->srb_q.tail = srb;
- 	}
- 	spin_unlock_irqrestore(&state->srb_q.lock, irql);
--    
-+
- 	state->stats.scb_total++;
- 	state->stats.target_total[target]++;
- 
- 	atomic_inc(&state->stats.scb_pending);
- 	atomic_inc(&state->stats.target_pending[target]);
--    
-+
- 	tasklet_schedule(&state->srb_q.tasklet);
- 
-         // wait for callback completion
- 	down(&rccfg_wait);
- 
--	/* copy the srb status back into the sg hdr status 
-+	/* copy the srb status back into the sg hdr status
- 	 * this is appear to all that the user space uses
- 	 * for error reporting, but it might need sense data
- 	 * at some point
 diff --git a/rc_init.c b/rc_init.c
-index 1b7aea3..f388763 100644
+index 8dd6b55..c80eef1 100644
 --- a/rc_init.c
 +++ b/rc_init.c
 @@ -352,6 +352,7 @@ static Scsi_Host_Template driver_template = {

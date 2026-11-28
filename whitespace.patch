@@ -1,0 +1,1014 @@
+diff --git a/Makefile b/Makefile
+index 929025f..54ae5d6 100644
+--- a/Makefile
++++ b/Makefile
+@@ -60,7 +60,7 @@ all: bbanner
+ 	$(MAKE) -C $(KDIR) SUBDIRS=$(PWD) modules
+ 
+ clean:
+-	@rm -f *.o *.ko vers.c .*.cmd .*.d 
++	@rm -f *.o *.ko vers.c .*.cmd .*.d
+ 	@rm -f rcraid.mod.c Module.symvers Modules.symvers
+ 	@rm -rf .tmp_versions Module.markers modules.order
+ 
+diff --git a/rc.h b/rc.h
+index 96528cd..820b5b7 100644
+--- a/rc.h
++++ b/rc.h
+@@ -173,8 +173,8 @@ enum {
+     RC_ODD_DEVICE_ODDZ,
+     RC_ODD_DEVICE_ODDL,
+     RC_ODD_DEVICE_ODD8
+-};
+-
++};
++
+ //
+ // Pulled from rc_event.c
+ //
+@@ -218,8 +218,8 @@ typedef struct rc_thread_s {
+ 
+ extern rc_thread_t rc_thread[];
+ 
+-#if LINUX_VERSION_CODE >= KERNEL_VERSION(3,13,0)
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(3,13,0)
+ #define DEVICE_ACPI_HANDLE(dev) ((acpi_handle)ACPI_HANDLE(dev))
+-#endif
++#endif
+ 
+ #endif // _RC_OSHEADERS_H_
+diff --git a/rc_config.c b/rc_config.c
+index 1692640..4946056 100644
+--- a/rc_config.c
++++ b/rc_config.c
+@@ -39,8 +39,8 @@ extern void rc_msg_process_srb(rc_srb_t *);
+ 
+ struct semaphore rccfg_wait;
+ 
+-static void 
+-rccfg_callback (rc_srb_t *srb) 
++static void
++rccfg_callback (rc_srb_t *srb)
+ {
+ 	up(&rccfg_wait);
+ }
+@@ -154,19 +154,19 @@ rccfg_io(struct sg_io_hdr *hdr)
+ 		state->srb_q.tail = srb;
+ 	}
+ 	spin_unlock_irqrestore(&state->srb_q.lock, irql);
+-    
++
+ 	state->stats.scb_total++;
+ 	state->stats.target_total[target]++;
+ 
+ 	atomic_inc(&state->stats.scb_pending);
+ 	atomic_inc(&state->stats.target_pending[target]);
+-    
++
+ 	tasklet_schedule(&state->srb_q.tasklet);
+ 
+         // wait for callback completion
+ 	down(&rccfg_wait);
+ 
+-	/* copy the srb status back into the sg hdr status 
++	/* copy the srb status back into the sg hdr status
+ 	 * this is appear to all that the user space uses
+ 	 * for error reporting, but it might need sense data
+ 	 * at some point
+diff --git a/rc_init.c b/rc_init.c
+index 4ef2983..e03988d 100644
+--- a/rc_init.c
++++ b/rc_init.c
+@@ -49,7 +49,7 @@
+ #include <linux/sysctl.h>
+ #include <linux/pm_runtime.h>
+ 
+-// FIXME: some older kernels still supported by RAIDCore do not have 
++// FIXME: some older kernels still supported by RAIDCore do not have
+ //        DMA_BIT_MASK().  Remove once support for them has been dropped.
+ #ifndef DMA_BIT_MASK
+ #define DMA_BIT_MASK(n) (((n) == 64) ? ~0ULL : ((1ULL<<(n))-1))
+@@ -83,7 +83,7 @@ MODULE_PARM (tag_q_depth, "i");
+ #endif
+ MODULE_PARM_DESC (tag_q_depth, "individual tagged command queue depth");
+ 
+-static int max_xfer = 448; // AHCI PRD limit is 224K or 448 sectors 
++static int max_xfer = 448; // AHCI PRD limit is 224K or 448 sectors
+ #ifdef module_param_named
+ module_param_named(max_xfer, max_xfer, int, 0444);
+ #else
+@@ -179,7 +179,7 @@ int         rc_queue_cmd(struct scsi_cmnd * scp, void (*CompletionRoutine) (stru
+ #else
+ int         rc_queue_cmd_lck(struct scsi_cmnd * scp, void (*CompletionRoutine) (struct scsi_cmnd *));
+ #endif
+-			 
++
+ #ifdef RC_AHCI_SUPPORT
+ // Additions for AHCI driver
+ static inline void rc_ahci_disable_irq(rc_adapter_t *adapter);
+@@ -328,7 +328,7 @@ static Scsi_Host_Template driver_template = {
+ 	.proc_name =               RC_DRIVER_NAME,
+ 	.proc_dir =                NULL,
+ 	.info =                    rc_info,
+-	.ioctl =                   rc_ioctl,    
++	.ioctl =                   rc_ioctl,
+ 	.queuecommand =            rc_queue_cmd,
+ 	.bios_param =              rc_bios_params,
+ 	.can_queue =               1,
+@@ -358,7 +358,7 @@ rc_init_module(void)
+ 	extern char       *rc_ident;
+ 
+ 	rc_printk(RC_NOTE, "%s %s raid driver version %s build_number %s built "
+-		  "%s\n", VER_COMPANYNAME_STR, RC_DRIVER_NAME, 
++		  "%s\n", VER_COMPANYNAME_STR, RC_DRIVER_NAME,
+                   RC_DRIVER_VERSION, RC_BUILD_NUMBER, RC_DRIVER_BUILD_DATE);
+ 	rc_printk(RC_NOTE, "%s %s\n", RC_DRIVER_NAME, rc_ident);
+ 
+@@ -381,7 +381,7 @@ rc_init_module(void)
+ 	use_swl |= RC_SHWL_TYPE_CARD; // always support cards
+ 
+ 	rc_printk(RC_NOTE, "rcraid: cmd_q_depth %d, tag_q_depth %d, max_xfer "
+-                  "%d, use_swl 0x%x\n", cmd_q_depth, tag_q_depth, max_xfer, 
++                  "%d, use_swl 0x%x\n", cmd_q_depth, tag_q_depth, max_xfer,
+                   use_swl);
+ 
+ 	rc_msg_level += debug;
+@@ -398,7 +398,7 @@ rc_init_module(void)
+ 	RC_EnableDIPM = RCRAID_DEFAULT_DIPM;
+ 	RC_EnableHIPM = RCRAID_DEFAULT_HIPM;
+     RC_EnableAN = RCRAID_DEFAULT_AN;
+-    RC_EnableNCQ = RCRAID_DEFAULT_NCQ;    
++    RC_EnableNCQ = RCRAID_DEFAULT_NCQ;
+     RC_EnableZPODD = RCRAID_DEFAULT_ZPODD;
+ 
+     // Setup ACPI work handler
+@@ -731,7 +731,7 @@ rc_init_host(struct pci_dev *pdev)
+ 		return error;
+ 
+ 	rc_printk(RC_DEBUG, "rc_init_host: calling scsi_host_alloc\n");
+-	host_ptr = scsi_host_alloc (&driver_template, 32);
++	host_ptr = scsi_host_alloc(&driver_template, 32);
+ 	if (!host_ptr)
+ 		return -ENOMEM;
+ 
+@@ -829,7 +829,7 @@ rcraid_probe_one(struct pci_dev *dev, const struct pci_device_id *id)
+ 	if ((adapter_count && rc_adapter_count == rc_state.num_hba) ||
+         (rc_adapter_count == 999 && adapter_count == rc_state.num_hba)) {
+ 		int err;
+-        
++
+ 		err = rc_init_host(dev);
+ 		if (!err) {
+ 			if (misc_register(&rccfg_api_dev))
+@@ -852,9 +852,8 @@ void
+ rc_shutdown_host(struct Scsi_Host *host_ptr)
+ {
+ 	if ((rc_state.state & USE_OSIC) == 0) return;
+-
+-	
+-	rc_state.state |= SHUTDOWN;
++
++	rc_state.state |= SHUTDOWN;
+ 
+ 	rc_printk(RC_DEBUG, "rc_shutdown_host\n" );
+ 	rc_msg_shutdown(&rc_state);
+@@ -911,7 +910,7 @@ void rc_stop_all_threads(void);
+ void rc_start_all_threads(void);
+ void rc_msg_suspend_work(rc_adapter_t *adapter);
+ void rc_msg_init_tasklets(rc_softstate_t *state);
+-void rc_msg_kill_tasklets(rc_softstate_t *state);  
++void rc_msg_kill_tasklets(rc_softstate_t *state);
+ void rc_msg_suspend(rc_softstate_t *state, rc_adapter_t* adapter);
+ void rc_msg_free_all_dma_memory(rc_adapter_t   *adapter);
+ 
+@@ -925,7 +924,7 @@ void rc_msg_free_all_dma_memory(rc_adapter_t   *adapter);
+  */
+ static int rcraid_suspend_one(struct pci_dev *pdev, pm_message_t mesg)
+ {
+-    
++
+     rc_softstate_t  *state;
+     rc_adapter_t	*adapter;
+     int             i;
+@@ -939,7 +938,7 @@ static int rcraid_suspend_one(struct pci_dev *pdev, pm_message_t mesg)
+     //
+     // Looks like a race condition somewhere... this delay
+     // seems to solve the issue with suspend/hibernate cycles.
+-    // Placement of the delay seems to matter -- after 
++    // Placement of the delay seems to matter -- after
+     // scsi_block_requests() doesn't work...
+     //
+     msleep(rc_suspend_delay);
+@@ -972,12 +971,12 @@ static int rcraid_suspend_one(struct pci_dev *pdev, pm_message_t mesg)
+     //
+ 
+     state = &rc_state;
+-    
++
+     rc_printk(RC_NOTE, RC_DRIVER_NAME ": suspend pdev %p\n",
+         pdev);
+-    
++
+     pdev->dev.power.power_state = mesg;
+-    
++
+     rc_printk(RC_ERROR, "%s: event=%d \n",__FUNCTION__, mesg.event);
+ 
+     //
+@@ -1002,7 +1001,7 @@ static int rcraid_suspend_one(struct pci_dev *pdev, pm_message_t mesg)
+     for (i = rc_state.num_hba -1; i > 0; i--)
+     {
+         adapter = rc_dev[i];
+-        
++
+         pci_save_state(adapter->pdev);
+ 
+         pci_disable_device(adapter->pdev);
+@@ -1028,7 +1027,7 @@ static int rcraid_suspend_one(struct pci_dev *pdev, pm_message_t mesg)
+ 	pci_disable_device(pdev);
+ 
+ 	pci_set_power_state(pdev, pci_choose_state(pdev, mesg));
+-    
++
+     state->adapter_is_suspended |= (1 << adapter->instance);
+ 
+     return 0;
+@@ -1073,7 +1072,7 @@ static int rcraid_resume_one(struct pci_dev *pdev)
+     // If we made it here then we're the master adapter/controller
+     //
+ 
+-    state = &rc_state;    
++    state = &rc_state;
+ 
+     //
+     // Bring up the slave controllers first
+@@ -1126,7 +1125,7 @@ static int rcraid_resume_one(struct pci_dev *pdev)
+     {
+ 		(*adapter->version->start_func)(adapter);
+     }
+-    
++
+     rc_msg_init_tasklets(state);
+ 
+     rc_start_all_threads();
+@@ -1174,7 +1173,7 @@ rcraid_shutdown_one(
+ 
+ #ifdef RC_AHCI_SUPPORT
+ #define ICH6_REG_OFFSET_GHC     0x04    // Global HBA Control register
+-#define AHCI_GHC_IE             (1 << 1)  // global IRQ enable 
++#define AHCI_GHC_IE             (1 << 1)  // global IRQ enable
+ /*
+  * disable HW interrupts on all ports on an adapter
+  */
+@@ -1338,9 +1337,9 @@ int rc_mpt2_init(rc_adapter_t *adapter)
+ {
+ 	rc_mpt2_disable_irq(adapter);
+ 
+-	if (pci_enable_msi(adapter->pdev)) 
++	if (pci_enable_msi(adapter->pdev))
+ 		rc_printk(RC_WARN, "%s: pci_enable_msi failed\n",__FUNCTION__);
+-	else 
++	else
+ 		adapter->hardware.ismsi = 1;
+ 
+ 	return 0;
+@@ -1400,7 +1399,7 @@ int rc_queue_cmd_lck (struct scsi_cmnd * scp, void (*CompletionRoutine) (struct
+ 
+     // If we are suspended(controller is not restarted) block any IO from coming in
+     if (  (rc_state.is_suspended == 1) || ( (rc_state.state & SHUTDOWN) == SHUTDOWN) ) {
+-        return SCSI_MLQUEUE_DEVICE_BUSY; 
++        return SCSI_MLQUEUE_DEVICE_BUSY;
+     }
+ 
+ 	return(rc_msg_send_srb(scp));
+@@ -1617,7 +1616,7 @@ rc_proc_write_debug(struct file *file, const char __user *buffer,
+ static int
+ rc_proc_debug_show(struct seq_file *sfile, void *v)
+ {
+-    seq_printf(sfile, "%d %d %d\n", rc_msg_level, RC_PANIC, RC_TAIL - 1); 
++    seq_printf(sfile, "%d %d %d\n", rc_msg_level, RC_PANIC, RC_TAIL - 1);
+     return 0;
+ }
+ 
+@@ -1651,7 +1650,7 @@ rc_proc_write_an(struct file *file, const char __user *buffer,
+     if (num >= 0 && num < 0xFFFFFFFF)
+     {
+         rc_send_arg_t   args;
+-        
++
+         RC_EnableAN = num;
+         memset(&args, 0, sizeof(args));
+         args.call_type = RC_CTS_CHANGE_PARAM;
+@@ -1692,7 +1691,7 @@ rc_proc_write_zpodd(struct file *file, const char __user *buffer,
+     if (num >= 0 && num <= 1)
+     {
+         rc_send_arg_t   args;
+-        
++
+         RC_EnableZPODD = num;
+         memset(&args, 0, sizeof(args));
+         args.call_type = RC_CTS_CHANGE_PARAM;
+@@ -1723,7 +1722,7 @@ static ssize_t
+ rc_proc_write_delay(struct file *file, const char __user *buffer,
+                     size_t count, loff_t *off)
+ {
+-    int			        err;
++    int                 err;
+     unsigned long       num;
+ 
+     if (!capable(CAP_SYS_ADMIN) || !capable(CAP_SYS_RAWIO))
+@@ -1777,7 +1776,7 @@ rc_proc_stats_show(struct seq_file *sfile, void *v)
+     char *kbuf;
+ 
+     kbuf = kmalloc(8192, GFP_KERNEL);
+-    
++
+     if (kbuf)
+     {
+ 	    int	ret;
+@@ -1809,7 +1808,7 @@ static const struct file_operations rc_proc_stats_fops = {
+ static struct proc_dir_entry *proc_parent = NULL;
+ 
+ static const struct rc_proc_entry {
+-    const char                    *name;
++    const char            *name;
+     const struct file_operations  *fops;
+ } rc_proc_entries[] = {
+     { "dipm", &rc_proc_dipm_fops },
+@@ -1829,7 +1828,7 @@ void rc_init_proc(void)
+     if (proc_parent == NULL)
+     {
+         proc_parent = proc_mkdir("scsi/rcraid", NULL);
+-    
++
+         if (proc_parent)
+         {
+             const struct rc_proc_entry    *rpe = rc_proc_entries;
+@@ -1980,10 +1979,10 @@ rc_ioctl (struct scsi_device * scsi_dev_ptr,
+ 
+ 
+ 
+-#if LINUX_VERSION_CODE < KERNEL_VERSION(3,10,0)
+-
++#if LINUX_VERSION_CODE < KERNEL_VERSION(3,10,0)
++
+ static int info_buffer_size = 0;
+-static char *info_buffer = NULL;
++static char *info_buffer = NULL;
+ 
+ /*
+  * rc_proc_info()
+@@ -1995,7 +1994,7 @@ static char *info_buffer = NULL;
+  *
+  * Postconditions
+  *  For reads
+- *  - if Offset > 0 return next portion of previous built buffer, or 0 if all 
++ *  - if Offset > 0 return next portion of previous built buffer, or 0 if all
+  *      of the buffer has been returned
+  *  - if Offset == 0 Write data to ProcBuffer and set the Startptr to
+  *  beginning of ProcBuffer, return the number of characters written.
+@@ -2031,14 +2030,14 @@ rc_proc_info (struct Scsi_Host *shost, char *buf, char **start, off_t offset, in
+             kfree(info_buffer);
+         }
+         info_buffer = NULL;
+-        info_buffer_size = 0;    
++        info_buffer_size = 0;
+     }
+     //End of Request
+     else if (offset > info_buffer_size - 1) {
+         if (info_buffer != NULL) {
+-            kfree(info_buffer);         
++            kfree(info_buffer);
+         }
+-        info_buffer = NULL; 
++        info_buffer = NULL;
+         info_buffer_size = 0;
+         return (0);
+     }
+@@ -2049,7 +2048,7 @@ rc_proc_info (struct Scsi_Host *shost, char *buf, char **start, off_t offset, in
+         memcpy(buf, &info_buffer[offset], length);
+         return length;
+     }
+-    
++
+     size = 4096;
+     info_buffer = kmalloc(size, GFP_KERNEL);
+     if (info_buffer == NULL) {
+@@ -2057,8 +2056,8 @@ rc_proc_info (struct Scsi_Host *shost, char *buf, char **start, off_t offset, in
+             __LINE__);
+         return length;
+     }
+-    
+-    //This is the first time being called for a request build the string	
++
++    //This is the first time being called for a request build the string
+ 	cp = info_buffer;
+ 	len = 0;
+ 	cnt = 0;
+@@ -2081,14 +2080,14 @@ rc_proc_info (struct Scsi_Host *shost, char *buf, char **start, off_t offset, in
+ 	len = rc_mop_stats(cp, size - cnt);
+ 	cnt += len;
+ 
+-    
++
+     info_buffer_size = (cnt);
+-    
+-    //return minimum of actual string size or max buffer length (1024 bytes)    
++
++    //return minimum of actual string size or max buffer length (1024 bytes)
+     length = min_t(int, cnt, buf_size);
+     memcpy(buf, &info_buffer[0], length);
+     *start = buf;
+-    
++
+ 	return (length);
+ }
+ 
+@@ -2186,7 +2185,7 @@ rc_proc_read (char *buf,        // read buffer (in kernel space)
+ 		cnt += len;
+ 		*start = buf;
+ 		break;
+-        
++
+     case RC_PROC_NCQ:
+ 		*peof = 1;
+ 		if (offset)
+@@ -2197,7 +2196,7 @@ rc_proc_read (char *buf,        // read buffer (in kernel space)
+ 		cnt += len;
+ 		*start = buf;
+ 		break;
+-        
++
+     case RC_PROC_ZPODD:
+         *peof = 1;
+         if (offset)
+@@ -2312,7 +2311,7 @@ rc_proc_write(struct file *file,    // our file control structure
+ 		}
+ 		ret = count;
+ 		break;
+-        
++
+     case RC_PROC_NCQ:
+ 		/* set NCQ */
+ 		page[count] = '\0';
+@@ -2323,7 +2322,7 @@ rc_proc_write(struct file *file,    // our file control structure
+ 		}
+ 		ret = count;
+ 		break;
+-        
++
+     case RC_PROC_ZPODD:
+         /* set ZPODD */
+         page[count] = '\0';
+@@ -2490,7 +2489,7 @@ rc_dump_scp(struct scsi_cmnd * scp)
+ static int rc_notify_reboot(struct notifier_block *this, unsigned long code,
+ 			    void *x)
+ {
+-	if ((code == SYS_DOWN) || (code == SYS_HALT) || (code == SYS_POWER_OFF)) 
++	if ((code == SYS_DOWN) || (code == SYS_HALT) || (code == SYS_POWER_OFF))
+ 		printk(KERN_INFO "%s: stopping all RAIDCore (tm) devices.\n", __FUNCTION__);
+ 	return NOTIFY_DONE;
+ }
+@@ -2609,21 +2608,21 @@ static struct ctl_table rcraid_table[] = {
+ 	  .maxlen	= sizeof(unsigned int),
+ 	  .mode		= 0644,
+ 	  .proc_handler	= &proc_dointvec
+-	},     
++	},
+     {
+       .procname = "zpodd",
+       .data     = &RC_EnableZPODD,
+ 	  .maxlen	= sizeof(unsigned int),
+ 	  .mode		= 0644,
+ 	  .proc_handler	= &proc_dointvec
+-	},     
++	},
+     {
+       .procname = "suspend_delay",
+       .data     = &rc_suspend_delay,
+ 	  .maxlen	= sizeof(unsigned int),
+ 	  .mode		= 0644,
+ 	  .proc_handler	= &proc_dointvec
+-	},     
++	},
+ 	{ }
+ };
+ 
+diff --git a/rc_msg.c b/rc_msg.c
+index a07dfb5..cd6ac18 100644
+--- a/rc_msg.c
++++ b/rc_msg.c
+@@ -62,7 +62,7 @@ int  rc_msg_stats(char *buf, int buf_size);
+ int  rc_mop_stats(char *buf, int buf_size);
+ void rc_wakeup_all_threads(void);
+ 
+-void 
++void
+ rc_add_dmaMemoryList(void *cpu_addr, dma_addr_t* dmaHandle, rc_uint32_t bytes,
+ 			rc_adapter_t *adapter);
+ 
+@@ -201,7 +201,7 @@ int32_t
+ rc_vprintf(uint32_t severity, const char *format, va_list ar)
+ {
+ 	struct timeval tv;
+-        static int rc_saw_newline=1;
++	static int rc_saw_newline=1;
+ 
+ 	if (severity > rc_msg_level)
+ 		return 0;
+@@ -251,7 +251,7 @@ rc_setup_communications(void)
+ void
+ rc_check_interrupt(rc_adapter_t* adapter)
+ {
+-    
++
+ 	preempt_disable();
+     rc_interface_header->check_interrupt_arg = adapter->private_mem.vaddr;
+ 
+@@ -317,11 +317,11 @@ void rc_msg_suspend(rc_softstate_t *state, rc_adapter_t* adapter)
+ {
+     rc_send_arg_t   args;
+     int             i;
+-    
++
+     rc_printk(RC_NOTE, "%s\n",__FUNCTION__);
+-    
++
+     state->is_suspended = 1;
+-    
++
+     // flush the logical disk cache
+     rc_printk(RC_ALERT, "rc_msg_suspend: flushing cache\n");
+ 	rc_msg_send_srb_function(state, RC_SRB_FLUSH);
+@@ -337,7 +337,7 @@ void rc_msg_suspend(rc_softstate_t *state, rc_adapter_t* adapter)
+ 	}
+     rc_printk(RC_ALERT, "rc_msg_suspend: pausing for 1/4 second\n");
+     rc_msg_timeout(HZ>>2);
+-    
++
+     // make sure all IOs are completed
+ 	spin_lock(&state->osic_lock);
+ 	check_lock(state);
+@@ -357,7 +357,7 @@ void rc_msg_suspend(rc_softstate_t *state, rc_adapter_t* adapter)
+     }
+     state->osic_locked = 0;
+ 	spin_unlock(&state->osic_lock);
+-    
++
+     for (i = state->num_hba - 1; i >= 0; i--)
+     {
+         rc_msg_free_all_dma_memory(rc_dev[i]);
+@@ -375,16 +375,16 @@ void rc_msg_suspend(rc_softstate_t *state, rc_adapter_t* adapter)
+  *        None
+  *
+  */
+-void rc_msg_resume(rc_softstate_t *state, rc_adapter_t* adapter) 
++void rc_msg_resume(rc_softstate_t *state, rc_adapter_t* adapter)
+ {
+     rc_send_arg_t   args;
+     int             i;
+ 
+-    rc_printk(RC_NOTE, "%s\n",__FUNCTION__);       
+-    
++    rc_printk(RC_NOTE, "%s\n",__FUNCTION__);
++
+     // don't lock, holding a spinlock while restarting the controller makes linux unhappy
+     // since the timer and interrupts are disable this should be fine
+-           
++
+     for (i = state->num_hba - 1; i >= 0; i--)
+     {
+         if (rc_dev[i]->private_mem.vaddr) {
+@@ -396,13 +396,13 @@ void rc_msg_resume(rc_softstate_t *state, rc_adapter_t* adapter)
+             rc_printk(RC_ERROR, "%s: no adapter memory :( \n",__FUNCTION__);
+         }
+     }
+-    
++
+ 	if ((state->state & ENABLE_TIMER) != ENABLE_TIMER)
+ 	{
+     	state->state |= ENABLE_TIMER;
+ 		add_timer(&state->timer);
+ 	}
+-   
++
+     if (state->is_suspended)
+     {
+         rc_msg_send_srb_function(state, RC_SRB_RESTART);
+@@ -534,9 +534,9 @@ int rc_wq_handler(void *work)
+ 	    {
+ 	        //set_current_state(TASK_RUNNING);
+ 	        rc_work = (rc_work_t *) acpi_work_item_head;
+-	
++
+ 	        args = (struct rc_receive_arg_s *) rc_work->args;
+-	
++
+ 	        switch (rc_work->call_type)
+ 	        {
+ 	        case RC_ACPI_INVOKE:
+@@ -549,7 +549,7 @@ int rc_wq_handler(void *work)
+                     // Somewhere after 3.2.0, ACPI no longer enables GPE's if the device
+                     // is WAKE capable. Instead, ACPI relies on the power management system
+                     // to handle this. Since power management more or less requires the module
+-                    // to have a GPL license to call many of the required APIs, we need to 
++                    // to have a GPL license to call many of the required APIs, we need to
+                     // deal with the GPE clear/enable here...
+                     //
+                     // Check if we're trying to turn off the power. If so, handle the GPE.
+@@ -577,7 +577,7 @@ int rc_wq_handler(void *work)
+ 	            } else {
+ 	                union acpi_object *out_object;
+ 	                struct acpi_buffer outBuf = { ACPI_ALLOCATE_BUFFER, NULL };
+-	
++
+ 	                if (args->u.acpi.inPtr)
+ 	                {
+ 	                    if (args->u.acpi.outPtr) {
+@@ -621,14 +621,14 @@ int rc_wq_handler(void *work)
+ 	            //  to have the callback executed. Falling through allows that.
+ 	            ;
+ 	        }
+-	
++
+ 	        if (args->u.acpi.callback)
+ 	        {
+ 	            (*args->u.acpi.callback)(rc_work->args);
+ 	        }
+-	
++
+ 	        kfree((void *) rc_work->method);
+-	
++
+ 	        spin_lock(&acpi_work_item_lock);
+ 	        if (acpi_work_item_head == acpi_work_item_tail)
+ 	        {
+@@ -637,7 +637,7 @@ int rc_wq_handler(void *work)
+ 	            acpi_work_item_head = acpi_work_item_head->next;
+ 	        }
+ 	        spin_unlock(&acpi_work_item_lock);
+-	
++
+ 	        kfree((void *) rc_work);        // Make sure this is rc_work as kthread passes NULL for parameter work!
+ 	    }
+ 
+@@ -702,10 +702,10 @@ rc_receive_msg(void)
+ 	case RC_CTR_MAP_MEMORY:
+ 		rc_msg_map_mem(&args->u.map_memory);
+ 		break;
+-    
++
+     case RC_CTR_GET_DMA_ADDRESS:
+         rc_msg_get_dma_memory(&args->u.get_dma_memory);
+-        break;    
++        break;
+ 
+ 	case RC_CTR_UNMAP_MEMORY:
+ 		rc_msg_unmap_mem(&args->u.unmap_memory);
+@@ -714,11 +714,11 @@ rc_receive_msg(void)
+ 	case RC_CTR_PRINT_VA:
+ 		rc_vprintf(args->u.print_va.severity, args->u.print_va.format, args->u.print_va.va_l);
+ 		break;
+-    
++
+     case RC_CTR_SCHEDULE_DPC:
+         rc_msg_schedule_dpc();
+-        break;    
+-    
++        break;
++
+ 	case RC_CTR_WAIT_MICROSECONDS:
+ 		delay = args->u.wait_microseconds.microseconds;
+ 		//        rc_printk(RC_DEBUG2, "delay %d microseconds\n", delay);
+@@ -780,11 +780,11 @@ rc_receive_msg(void)
+ 	case RC_CTR_MEMORY_OP:
+ 		rc_msg_mem_op(args->u.mem_op);
+ 		break;
+-        
++
+     case RC_CTR_ACCESS_OK:
+         rc_msg_access_ok(args->u.isAccessOk);
+         break;
+-                       
++
+ 	case RC_PCI_READ_CONFIG_BYTE:
+ 	case RC_PCI_READ_CONFIG_DWORD:
+ 	case RC_PCI_WRITE_CONFIG_BYTE:
+@@ -891,13 +891,13 @@ void rc_msg_resume_work(void)
+ {
+     rc_adapter_t* adapter;
+     adapter = rc_dev[0];
+-    rc_printk(RC_ERROR, "%s: schedule resume tasklet\n",__FUNCTION__);    
++    rc_printk(RC_ERROR, "%s: schedule resume tasklet\n",__FUNCTION__);
+     rc_msg_resume(&rc_state, adapter);
+ }
+ 
+ void rc_msg_suspend_work(rc_adapter_t *adapter)
+ {
+-    rc_printk(RC_ERROR, "%s: schedule suspend tasklet\n",__FUNCTION__);    
++    rc_printk(RC_ERROR, "%s: schedule suspend tasklet\n",__FUNCTION__);
+     rc_msg_suspend(&rc_state, adapter);
+ }
+ 
+@@ -945,7 +945,7 @@ rc_msg_init(rc_softstate_t *state)
+ 	 * setup lock and counter for processing pending interrupts
+ 	 */
+ 	atomic_set(&state->intr_pending, 0);
+-    
++
+ 	/*
+ 	 * setup tasklet for srb q processing;
+ 	 */
+@@ -953,9 +953,9 @@ rc_msg_init(rc_softstate_t *state)
+ 	state->srb_q.head = (rc_srb_t *)0;
+ 	state->srb_q.tail = (rc_srb_t *)0;
+     spin_lock_init(&state->srb_q.lock);
+-        
++
+     INIT_DELAYED_WORK(&state->resume_work, (void *) rc_msg_resume_work);
+-    
++
+     /*
+ 	 * setup tasklet for srb done processing;
+ 	 */
+@@ -1065,7 +1065,7 @@ rc_msg_init(rc_softstate_t *state)
+ 	if (SmartPollInterval != SMART_POLL_INTERVAL_DEFAULT)
+ 		rc_printk(RC_INFO, "rcraid: set parameter SmartPollInterval = %d "
+ 			  "seconds\n", SmartPollInterval);
+-              
++
+ #if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,31)
+     args.u.get_info.support4kNativeDisks = 0;
+ #else
+@@ -1214,24 +1214,24 @@ rc_msg_init(rc_softstate_t *state)
+ 	state->osic_locked = 0;
+ //   spin_unlock(&state->osic_lock);
+ 
+-    
+-    
+-	state->state |= PROCESS_INTR;   
++
++
++	state->state |= PROCESS_INTR;
+     // we are ready to process interrupts
+     // check all adapters to see if any are outstanding
+-    for (i=0; i < rc_state.num_hba; i++) {   
++    for (i=0; i < rc_state.num_hba; i++) {
+         rc_msg_isr(rc_dev[i]);
+     }
+ 
+ 	/*
+ 	 * intialize the periodic timer for the OSIC
+-	 */          
++	 */
+ 	init_timer(&state->timer);
+ 	state->timer.expires = jiffies  + state->timer_interval ;
+ 	state->timer.data = (unsigned long)state;
+ 	state->timer.function = rc_msg_timer;
+ 	state->state |= ENABLE_TIMER;
+- 
++
+ 	add_timer(&state->timer);
+ 
+     rc_printk(RC_INFO2,"rc_msg_init: timer started.... wait for callback \n");
+@@ -1297,19 +1297,19 @@ rc_msg_isr( rc_adapter_t *adapter)
+ 
+ 	rc_softstate_t *state;
+ 	state = &rc_state;
+-   
++
+     // Do not process any interrupts until PROCESS_INTR flag is set
+     // indicating the bottom driver is ready
+     // rc_msg_init will check all adapters for interrupts at that time
+ 
+ 
+     if ( (state->state & PROCESS_INTR) != 0) {
+-        atomic_inc(&adapter->checkInterrupt); 
++        atomic_inc(&adapter->checkInterrupt);
+         tasklet_schedule(&state->intr_tasklet);
+     }
+ 
+-    
+-    
++
++
+ }
+ 
+ 
+@@ -1319,8 +1319,8 @@ void rc_msg_check_int_tasklet(unsigned long arg)
+     rc_adapter_t* adapter;
+     int i;
+     state = (rc_softstate_t *)arg;
+-    
+-    
++
++
+ 
+ 
+     if ( (state->state & PROCESS_INTR) != 0) {
+@@ -1350,8 +1350,8 @@ rc_msg_schedule_dpc()
+ {
+     rc_softstate_t *state;
+     state = &rc_state;
+-    
+-    
++
++
+     if (atomic_read(&state->intr_pending) < 20) {
+         atomic_inc(&state->intr_pending);
+ 
+@@ -1618,8 +1618,8 @@ rc_msg_srb_q_tasklet(  unsigned long arg)
+ 	do {
+ 		/*
+ 		 * Process any pending interrupts
+-		 */         
+-         
++		 */
++
+ 		progress = 0;
+ 		stat_last_pending = 0;
+ 		stat_intr_low = 0;
+@@ -1715,8 +1715,8 @@ rc_msg_srb_q_tasklet(  unsigned long arg)
+ 			stat_intr_hi -= stat_intr_low;
+ 			if (sp->max_intr_delay < stat_intr_hi)
+ 				sp->max_intr_delay = stat_intr_hi;
+-		}                           
+-        
++		}
++
+         spin_unlock_irqrestore(&state->srb_q.lock, irql);
+ 
+ 	} while (progress);
+@@ -1748,7 +1748,7 @@ rc_msg_srb_done_tasklet(  unsigned long arg)
+ 	}
+ 
+ 	spin_unlock_irqrestore(&state->srb_done.lock, irql);
+-    
++
+ }
+ 
+ void
+@@ -1861,7 +1861,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
+ 		kfree(srb);
+ 		return;
+ 	}
+-    
++
+ 	/*
+ 	 * Something went wrong.  May need to check specific error codes
+ 	 */
+@@ -1896,7 +1896,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
+ 	PUT_IO_REQUEST_LOCK_IRQRESTORE(irql);
+ 	srb->seq_num = -1;
+ 	kfree(srb);
+-    
++
+ }
+ 
+ /*
+@@ -2114,29 +2114,29 @@ rc_msg_map_phys_to_virt(struct map_memory_s *map)
+ }
+ 
+ 
+-void 
++void
+ rc_add_dmaMemoryList(void *cpu_addr, dma_addr_t* dmaHandle, rc_uint32_t bytes,
+ 			rc_adapter_t *adapter)
+ {
+     struct DmaMemoryNode *newNode;
+-    
++
+     //newNode = vmalloc(sizeof(struct DmaMemoryNode));
+     newNode = kmalloc(sizeof(struct DmaMemoryNode), GFP_KERNEL);
+-    
++
+     if (newNode)
+     {
+         newNode->cpu_addr = cpu_addr;
+         newNode->dmaHandle = *dmaHandle;
+         newNode->bytes = bytes;
+         newNode->nextNode = NULL;
+-    
++
+         if(adapter->dmaMemoryListHead) {
+             adapter->dmaMemoryListTail->nextNode = newNode;
+         }
+         else {
+             adapter->dmaMemoryListHead = newNode;
+         }
+-        adapter->dmaMemoryListTail = newNode;        
++        adapter->dmaMemoryListTail = newNode;
+     }
+ 
+ }
+@@ -2147,7 +2147,7 @@ rc_msg_get_dma_memory(alloc_dma_address_t *dma_address)
+ {
+     dma_addr_t* 	    dmaHandle;
+     rc_adapter_t	    *adapter;
+-    
++
+     adapter = (rc_adapter_t *) dma_address->dev_handle;
+     dmaHandle = (dma_addr_t*) &dma_address->dmaHandle;
+ 
+@@ -2166,11 +2166,11 @@ rc_msg_free_dma_memory(rc_adapter_t	*adapter, void *cpu_addr, dma_addr_t dmaHand
+     pci_free_consistent(adapter->pdev, bytes, cpu_addr, dmaHandle);
+ }
+ 
+-void 
++void
+ rc_msg_free_all_dma_memory(rc_adapter_t	*adapter)
+ {
+ 
+-    struct DmaMemoryNode *dmaNode;    
++    struct DmaMemoryNode *dmaNode;
+ 
+     dmaNode = adapter->dmaMemoryListHead;
+ 
+@@ -2181,12 +2181,12 @@ rc_msg_free_all_dma_memory(rc_adapter_t	*adapter)
+ 		dmaNode->dmaHandle,
+ 		dmaNode->bytes
+ 		);
+-    
+-        adapter->dmaMemoryListHead = adapter->dmaMemoryListHead->nextNode;    
++
++        adapter->dmaMemoryListHead = adapter->dmaMemoryListHead->nextNode;
+         kfree(dmaNode);
+         dmaNode = adapter->dmaMemoryListHead;
+     }
+-    
++
+     if (adapter->dmaMemoryListHead == NULL)
+     {
+ 	    //adapter->dmaMemoryListTail = NULL;
+@@ -2250,8 +2250,8 @@ rc_msg_map_mem(struct map_memory_s *map)
+ 			offset = (unsigned long)vaddr & (PAGE_SIZE-1);
+ 			len_mapped = PAGE_SIZE - offset;
+ 			if (len < len_mapped)
+-				len_mapped = len;    
+-                
++				len_mapped = len;
++
+ 			map->physical_address = dma_map_page(&adapter->pdev->dev, page, offset, len_mapped, PCI_DMA_BIDIRECTIONAL);
+             if (dma_mapping_error(&adapter->pdev->dev, map->physical_address))
+             {
+@@ -2262,8 +2262,8 @@ rc_msg_map_mem(struct map_memory_s *map)
+ 		}
+     } else if ((map->memory_id & MEM_TYPE) == RC_MEM_DMA) {
+         vaddr = (void *)(rc_uint_ptr_t)map->address;
+-        
+-        map->physical_address = dma_map_single(&adapter->pdev->dev, vaddr, map->number_bytes, PCI_DMA_BIDIRECTIONAL); 
++
++        map->physical_address = dma_map_single(&adapter->pdev->dev, vaddr, map->number_bytes, PCI_DMA_BIDIRECTIONAL);
+         if (dma_mapping_error(&adapter->pdev->dev, map->physical_address))
+         {
+             map->number_bytes = 0;
+@@ -2370,11 +2370,11 @@ rc_msg_timeout( int to)
+ 
+ }
+ 
+-void 
++void
+ rc_msg_access_ok(rc_access_ok_t accessOk)
+ {
+ 
+-    accessOk.returnStatus = access_ok( VERIFY_WRITE , accessOk.access_location, accessOk.access_size);        
++    accessOk.returnStatus = access_ok( VERIFY_WRITE , accessOk.access_location, accessOk.access_size);
+ }
+ 
+ 
+@@ -2553,7 +2553,7 @@ rc_acpi_evaluate_object(acpi_handle handle, char *method, void *ret, int *size)
+ 
+     if (!handle || method == NULL || ret == NULL)
+         return AE_BAD_PARAMETER;
+-    
++
+     memset(&buffer, 0, sizeof(buffer));
+     buffer.length = ACPI_ALLOCATE_BUFFER;
+ 
+@@ -2600,4 +2600,3 @@ rc_acpi_evaluate_object(acpi_handle handle, char *method, void *ret, int *size)
+ 
+     return ac_stat;
+ }
+-
+diff --git a/rc_msg_platform.h b/rc_msg_platform.h
+index 19ccfae..63daa3e 100644
+--- a/rc_msg_platform.h
++++ b/rc_msg_platform.h
+@@ -351,7 +351,7 @@ typedef struct rc_send_arg_s {
+ 			//
+ 			//    Sent to STH from driver
+ 			//
+-			void *controller_handle;            
++			void *controller_handle;
+ 		} interrupt_call;
+ 		struct {
+ 			struct rc_srb_s *srb;
+@@ -510,7 +510,7 @@ typedef struct rc_interface_s {
+     rc_function_t *send_function;
+ 	struct rc_send_arg_s *send_arg;
+     void *check_interrupt_arg;
+-    
++
+ 
+ 	rc_function_t *receive_function;
+     rc_function_t *schedule_dpc_function;

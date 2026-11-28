@@ -13,6 +13,7 @@ optdepends=('linux-headers: build the module for linux'
 # install=${pkgname}.install
 source=('manual://raid_linux_driver_8_01_00_039_public.zip'
         'dkms.conf'
+        'whitespace.patch'
         'linux-4.15.patch'
         'linux-5.4.patch'
         'linux-5.6.patch'
@@ -39,20 +40,21 @@ source=('manual://raid_linux_driver_8_01_00_039_public.zip'
         'register_sysctl.c')
 md5sums=('f5692d2ef952f8c903af90cdd9eb3ce6'
          '6f78c424353ae927e81bcbfec67afece'
-         '461866e715a1fded49a3f7c043a173d7'
-         'cac98de11cc5bd61fff72ff1c8cf363d'
-         'bd1ef2b6bcefaec0abf7a832e937f01a'
-         '956ccadfdf4fc4188ec0ab79b7311a71'
-         '86d51a674e9d8a1aa56a1bb9d741ec8f'
-         '978b50c203e156a09977052efc4fe2a5'
-         '17ebd1ffddd4cc708117db8ec010c12e'
-         'cd542069132376cc10cf0694f309763f'
+         'f2dc5af74a353ae4cf5d6085e5649fb7'
+         '91f3d53dae1cded41d53d3ea9731ae84'
+         'b789d0d2d4a86938747a946a9113815e'
+         '00a15f49b294bd59f11078e110528722'
+         'efb3bb7c13bd305f63a0a9167b1a6d85'
+         'e462eb687bb3ad36a4ecb8744ba44f06'
+         '3bf908cc8446f22b4b2513ce581cfa6a'
+         'a83534ce7c22f87ad38ff329efd4cb84'
+         'bf4a07ea7e87356fbc16bd3b3a1b3b73'
          '1b011577f23ab6aba7149b7ca1f226a9'
          '01997e968882e17229a800cae2ab1cd6'
          '52e606c5bc7c5a6e04a2c0f25a62ff74'
          '1e016f4c9bae0327648d5d268f1afe61'
          '3d68ec3586629be1f8acc34f442dba6f'
-         '495bca3771c61da2f5e101806127e0b1'
+         '233bd999b8a0e318adc954ff0aaa77d3'
          'fd180039c8bb92b761464311ec3a69ed'
          '3575a3170cf9dc82e3759a33b7502259'
          '57b6fed40f57d3b9cf9a68ca9fb7bb80'
@@ -69,6 +71,9 @@ prepare() {
     mkdir ${_pkgbase}-${pkgver}
     cp driver_sdk/src/* ${_pkgbase}-${pkgver}
     cd ${_pkgbase}-${pkgver}
+
+    # Whitespace cleanup
+    patch -Np1 -i ../whitespace.patch
 
     # Patching the source code
     patch -Np1 -i ../linux-4.15.patch
