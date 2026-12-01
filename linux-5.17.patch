@@ -11,7 +11,7 @@ index 4946056..3946b10 100644
  #include <linux/completion.h>
  
 diff --git a/rc_init.c b/rc_init.c
-index 154e617..bbe6ba9 100644
+index 72525ab..c3fc00a 100644
 --- a/rc_init.c
 +++ b/rc_init.c
 @@ -352,6 +352,7 @@ static Scsi_Host_Template driver_template = {
@@ -47,10 +47,10 @@ index 154e617..bbe6ba9 100644
  		rc_printk(RC_WARN, "rc_eh_abort_cmd: srb already completed\n");
  		// most likely here because we already processed srb
 diff --git a/rc_msg.c b/rc_msg.c
-index 91c378c..985f076 100644
+index 3ad82bc..32b707b 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
-@@ -1399,6 +1399,7 @@ int
+@@ -1390,6 +1390,7 @@ int
  rc_msg_send_srb(struct scsi_cmnd * scp)
  {
  	rc_softstate_t *state;
@@ -58,7 +58,7 @@ index 91c378c..985f076 100644
  	rc_srb_t       *srb;
  	int             size;
  	int             bus, target, lun;
-@@ -1470,10 +1471,11 @@ rc_msg_send_srb(struct scsi_cmnd * scp)
+@@ -1461,10 +1462,11 @@ rc_msg_send_srb(struct scsi_cmnd * scp)
  #endif
  	srb->seq_num      = rc_srb_seq_num++;
  
@@ -73,7 +73,7 @@ index 91c378c..985f076 100644
  
  	rc_msg_build_sg(srb);
  
-@@ -1827,6 +1829,7 @@ void
+@@ -1818,6 +1820,7 @@ void
  rc_msg_srb_complete(struct rc_srb_s *srb)
  {
  	struct scsi_cmnd    *scp;
@@ -81,7 +81,7 @@ index 91c378c..985f076 100644
  	rc_softstate_t *state;
  
  	state = &rc_state;
-@@ -1863,7 +1866,8 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
+@@ -1854,7 +1857,8 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
  		return;
  	}
  

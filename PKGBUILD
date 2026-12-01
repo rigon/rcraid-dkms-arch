@@ -40,27 +40,28 @@ source=('manual://raid_linux_driver_8_01_00_039_public.zip'
         'sysrq_handler_u8.c'
         'register_sysctl.c'
         'qcmd_lck_no_done.c'
-        'scsi_cmd_to_rq.c')
+        'scsi_cmd_to_rq.c'
+        'proc_ops.c')
 md5sums=('f5692d2ef952f8c903af90cdd9eb3ce6'
          '6f78c424353ae927e81bcbfec67afece'
          'f2dc5af74a353ae4cf5d6085e5649fb7'
          '91f3d53dae1cded41d53d3ea9731ae84'
          'b789d0d2d4a86938747a946a9113815e'
-         '00a15f49b294bd59f11078e110528722'
-         '7b91ab02fe3b074a6cf499637013dd1f'
-         'a16f8080fbc79a2c3241d50966d3e8ff'
-         '8aecda71840220f4cc0dd529b48cb513'
-         'f8ca53089f822296183804a2d867209b'
-         '70afdd0f9396e08fdde52b0c1c683b14'
-         'bbe55c033d56367da01aa079ffa52529'
-         '7725fc67068dabcd478bb03cbccb2875'
-         '9834f5dd7d01ee278a44883f45cdabad'
-         '404e5ca658253d5f1b5c6ea8dfe93e7b'
-         '7ae135d106351f7c88546b2aa3b29ca8'
-         'c7e5e2a5bf5f701ce1f7f71271800ad8'
-         'bd8c95244821bc311d0b7edd11df0f3c'
-         '04c7d42e7fbf007d900d7007bb55f641'
-         '48dd56a142f218763bbef2ae7d5f8924'
+         '6a505f040c09099720ac35836eaa4173'
+         '387924da1668f63d6920697a88db1dd1'
+         'a8e303b10d632a917e5fb5cf3c21ff87'
+         '25620c5c019b07958cd3fb381e3b3c53'
+         '8a0851e0d867c7c6365a342306251f23'
+         'c662432aece40dd8d4544e0e543c3eeb'
+         '3b9fece00ebe514648e36c8731cf22b6'
+         'd7f16aeebdf0aed46920ecafb926b1ef'
+         '7197c4daa0b68fd7708a7e7b51d0e377'
+         'b8a9e571827207fa548917778dfc9773'
+         '53c893ff121fd3364ee6685037ce4490'
+         '1e420fd92c242d6f6b89e1ca8b5153f9'
+         'f771706db54c1a05a72194ab3690e340'
+         'f7649e95d42b3bd5cb42e83bb061c46f'
+         '7c3823f7e48ac263ac46bf9a49f5da06'
          '57b6fed40f57d3b9cf9a68ca9fb7bb80'
          '566d794788196860362801fbdfb041fe'
          'eca3ff1213b32c5737f65cb02c048c82'
@@ -70,7 +71,8 @@ md5sums=('f5692d2ef952f8c903af90cdd9eb3ce6'
          'a13700ca3f1374c02b4e94f0f87b3be9'
          'faf3e3da7ef7b8b2b7a3377fd3663168'
          'c7e95fa3e1e9f6fb9a415be59d7d746b'
-         '17ffff58b7c85e2a00635c26d3a9b081')
+         '17ffff58b7c85e2a00635c26d3a9b081'
+         '2d2cc1308e652d9c8352a70be9e24000')
 
 prepare() {
     rm -rf ${_pkgbase}-${pkgver}
@@ -111,6 +113,7 @@ prepare() {
     install -Dm644 ../register_sysctl.c conftest/register_sysctl.c
     install -Dm644 ../qcmd_lck_no_done.c conftest/qcmd_lck_no_done.c
     install -Dm644 ../scsi_cmd_to_rq.c conftest/scsi_cmd_to_rq.c
+    install -Dm644 ../proc_ops.c conftest/proc_ops.c
 }
 
 package() {

@@ -1,8 +1,8 @@
 diff --git a/rc_msg.c b/rc_msg.c
-index fb442d8..8a6b2ef 100644
+index 7532f80..89e1532 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
-@@ -1868,7 +1868,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
+@@ -1859,7 +1859,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
  	if (srb->status == RC_SRB_STATUS_SUCCESS) {
  		 //rc_printk(RC_DEBUG2, "%s: seq_num %d SUCCESS\n", __FUNCTION__,
  		 //          srb->seq_num);
@@ -11,7 +11,7 @@ index fb442d8..8a6b2ef 100644
  
  		GET_IO_REQUEST_LOCK_IRQSAVE(irql);
  		scp->scsi_done(scp);
-@@ -1908,7 +1908,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
+@@ -1899,7 +1899,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
  	 */
  	rc_dump_scp(scp);
  

@@ -14,7 +14,7 @@ index abad971..3d70d4d 100644
  #include <linux/delay.h>
  #include <linux/timer.h>
 diff --git a/rc_init.c b/rc_init.c
-index 19a81d9..154e617 100644
+index 2b29485..72525ab 100644
 --- a/rc_init.c
 +++ b/rc_init.c
 @@ -180,8 +180,10 @@ int         rc_bios_params(struct scsi_device *sdev, struct block_device *bdev,
@@ -52,10 +52,10 @@ index 19a81d9..154e617 100644
  #endif
  
 diff --git a/rc_msg.c b/rc_msg.c
-index 6cabaaa..91c378c 100644
+index 40080ad..3ad82bc 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
-@@ -1423,7 +1423,7 @@ rc_msg_send_srb(struct scsi_cmnd * scp)
+@@ -1414,7 +1414,7 @@ rc_msg_send_srb(struct scsi_cmnd * scp)
  		rc_printk(RC_ERROR, "rc_msg_send_srb:  scatter-gather list too large "
  			  "(%d)\n", scsi_sg_count(scp));
   		scp->result = DID_NO_CONNECT << 16;
@@ -64,7 +64,7 @@ index 6cabaaa..91c378c 100644
  		return 0;
  	}
  
-@@ -1871,7 +1871,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
+@@ -1862,7 +1862,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
  		scp->result = DID_OK << 16 | COMMAND_COMPLETE << 8 | SAM_STAT_GOOD;
  
  		GET_IO_REQUEST_LOCK_IRQSAVE(irql);
@@ -73,7 +73,7 @@ index 6cabaaa..91c378c 100644
  		PUT_IO_REQUEST_LOCK_IRQRESTORE(irql);
  		srb->seq_num = -1;
  		kfree(srb);
-@@ -1890,7 +1890,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
+@@ -1881,7 +1881,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
  			  srb->seq_num);
  		scp->result = DID_BAD_TARGET << 16;
  		GET_IO_REQUEST_LOCK_IRQSAVE(irql);
@@ -82,7 +82,7 @@ index 6cabaaa..91c378c 100644
  		PUT_IO_REQUEST_LOCK_IRQRESTORE(irql);
  		srb->seq_num = -1;
  		kfree(srb);
-@@ -1927,7 +1927,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
+@@ -1918,7 +1918,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
  	}
  
  	GET_IO_REQUEST_LOCK_IRQSAVE(irql);

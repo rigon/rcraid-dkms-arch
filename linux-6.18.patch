@@ -1,5 +1,5 @@
 diff --git a/rc_init.c b/rc_init.c
-index 780c337..089fcaf 100644
+index fe5a59d..0698ddf 100644
 --- a/rc_init.c
 +++ b/rc_init.c
 @@ -179,7 +179,12 @@ static int  rc_slave_cfg(struct scsi_device *sdev);
@@ -16,7 +16,7 @@ index 780c337..089fcaf 100644
  			   sector_t capacity, int geom[]);
  
  #if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,36)
-@@ -1919,7 +1924,7 @@ rc_info (struct Scsi_Host *host_ptr)
+@@ -1932,7 +1937,7 @@ rc_info (struct Scsi_Host *host_ptr)
   */
  int
  rc_bios_params (struct scsi_device *sdev,

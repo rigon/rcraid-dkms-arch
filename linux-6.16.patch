@@ -14,10 +14,10 @@ index 50a14f1..00a4cf2 100644
  #include <linux/interrupt.h>
  #include <linux/proc_fs.h>
 diff --git a/rc_init.c b/rc_init.c
-index d604a1e..780c337 100644
+index a7006ec..fe5a59d 100644
 --- a/rc_init.c
 +++ b/rc_init.c
-@@ -2406,7 +2406,7 @@ rc_timeout_done(struct timer_list *t)
+@@ -2419,7 +2419,7 @@ rc_timeout_done(struct timer_list *t)
  	state = (rc_softstate_t *)data;
  	init_timer(&state->rc_timeout);
  #else
@@ -27,10 +27,10 @@ index d604a1e..780c337 100644
  #endif
  	up(&state->rc_timeout_sema);
 diff --git a/rc_msg.c b/rc_msg.c
-index dc4ce73..aa4230c 100644
+index 2f9d73c..b35d31f 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
-@@ -1299,7 +1299,7 @@ rc_msg_timer(struct timer_list * t)
+@@ -1290,7 +1290,7 @@ rc_msg_timer(struct timer_list * t)
  #if LINUX_VERSION_CODE < KERNEL_VERSION(4,15,0)
  	state = (rc_softstate_t *)data;
  #else
@@ -39,7 +39,7 @@ index dc4ce73..aa4230c 100644
  #endif
  
  	if ((state->state & ENABLE_TIMER) == 0)
-@@ -2400,7 +2400,7 @@ rc_msg_timeout_done(struct timer_list * t)
+@@ -2391,7 +2391,7 @@ rc_msg_timeout_done(struct timer_list * t)
  	state = (rc_softstate_t *)data;
  	init_timer(&state->msg_timeout);
  #else

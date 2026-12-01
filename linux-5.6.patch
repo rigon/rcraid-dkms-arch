@@ -1,8 +1,46 @@
+diff --git a/rc.h b/rc.h
+index 820b5b7..21458ec 100644
+--- a/rc.h
++++ b/rc.h
+@@ -23,6 +23,7 @@
+ #define _RC_OSHEADERS_H_
+ 
+ #include <linux/version.h>
++#include "rc_conftest.h"
+ 
+ #include <linux/module.h>
+ #if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,15)
 diff --git a/rc_init.c b/rc_init.c
-index 587bf6d..19a81d9 100644
+index 587bf6d..2b29485 100644
 --- a/rc_init.c
 +++ b/rc_init.c
-@@ -1553,13 +1553,12 @@ rc_proc_dipm_open(struct inode *inode, struct file *file)
+@@ -1517,6 +1517,25 @@ void rc_init_proc(void)
+ }
+ 
+ #else
++/* 5.6 replaced file_operations with proc_ops for /proc entries */
++#ifdef HAVE_PROC_OPS
++typedef struct proc_ops rc_proc_ops_t;
++#define RC_PROC_OPS(open_fn, read_fn, lseek_fn, write_fn, release_fn) {	\
++	.proc_open    = open_fn,					\
++	.proc_read    = read_fn,					\
++	.proc_lseek   = lseek_fn,					\
++	.proc_write   = write_fn,					\
++	.proc_release = release_fn }
++#else
++typedef struct file_operations rc_proc_ops_t;
++#define RC_PROC_OPS(open_fn, read_fn, lseek_fn, write_fn, release_fn) {	\
++	.owner   = THIS_MODULE,						\
++	.open    = open_fn,						\
++	.read    = read_fn,						\
++	.llseek  = lseek_fn,						\
++	.write   = write_fn,						\
++	.release = release_fn }
++#endif
+ 
+ static int rc_proc_show_int(struct seq_file *sfile, void *v)
+ {
+@@ -1553,14 +1572,12 @@ rc_proc_dipm_open(struct inode *inode, struct file *file)
      return single_open(file, rc_proc_show_hex, &RC_EnableDIPM);
  }
  
@@ -13,16 +51,17 @@ index 587bf6d..19a81d9 100644
 -    .llseek     = seq_lseek,
 -    .write	    = rc_proc_write_dipm,
 -    .release    = single_release,
-+static const struct proc_ops rc_proc_dipm_fops = {
-+    .proc_open    = rc_proc_dipm_open,
-+    .proc_read    = seq_read,
-+    .proc_lseek   = seq_lseek,
-+    .proc_write   = rc_proc_write_dipm,
-+    .proc_release = single_release,
- };
+-};
++static const rc_proc_ops_t rc_proc_dipm_fops = RC_PROC_OPS(
++    rc_proc_dipm_open,
++    seq_read,
++    seq_lseek,
++    rc_proc_write_dipm,
++    single_release);
  
  static ssize_t
-@@ -1585,13 +1584,12 @@ rc_proc_hipm_open(struct inode *inode, struct file *file)
+ rc_proc_write_hipm(struct file *file, const char __user *buffer,
+@@ -1585,14 +1602,12 @@ rc_proc_hipm_open(struct inode *inode, struct file *file)
      return single_open(file, rc_proc_show_hex, &RC_EnableHIPM);
  }
  
@@ -33,16 +72,17 @@ index 587bf6d..19a81d9 100644
 -    .llseek     = seq_lseek,
 -    .write	    = rc_proc_write_hipm,
 -    .release    = single_release,
-+static const struct proc_ops rc_proc_hipm_fops = {
-+    .proc_open    = rc_proc_hipm_open,
-+    .proc_read    = seq_read,
-+    .proc_lseek   = seq_lseek,
-+    .proc_write   = rc_proc_write_hipm,
-+    .proc_release = single_release,
- };
+-};
++static const rc_proc_ops_t rc_proc_hipm_fops = RC_PROC_OPS(
++    rc_proc_hipm_open,
++    seq_read,
++    seq_lseek,
++    rc_proc_write_hipm,
++    single_release);
  
  static ssize_t
-@@ -1632,13 +1630,12 @@ rc_proc_debug_open(struct inode *inode, struct file *file)
+ rc_proc_write_debug(struct file *file, const char __user *buffer,
+@@ -1632,14 +1647,12 @@ rc_proc_debug_open(struct inode *inode, struct file *file)
      return single_open(file, rc_proc_debug_show, NULL);
  }
  
@@ -53,16 +93,17 @@ index 587bf6d..19a81d9 100644
 -    .llseek     = seq_lseek,
 -    .write      = rc_proc_write_debug,
 -    .release    = single_release,
-+static const struct proc_ops rc_proc_debug_fops = {
-+    .proc_open    = rc_proc_debug_open,
-+    .proc_read    = seq_read,
-+    .proc_lseek   = seq_lseek,
-+    .proc_write   = rc_proc_write_debug,
-+    .proc_release = single_release,
- };
+-};
++static const rc_proc_ops_t rc_proc_debug_fops = RC_PROC_OPS(
++    rc_proc_debug_open,
++    seq_read,
++    seq_lseek,
++    rc_proc_write_debug,
++    single_release);
  
  static ssize_t
-@@ -1673,13 +1670,12 @@ rc_proc_an_open(struct inode *inode, struct file *file)
+ rc_proc_write_an(struct file *file, const char __user *buffer,
+@@ -1673,14 +1686,12 @@ rc_proc_an_open(struct inode *inode, struct file *file)
      return single_open(file, rc_proc_show_hex, &RC_EnableAN);
  }
  
@@ -73,16 +114,17 @@ index 587bf6d..19a81d9 100644
 -    .llseek     = seq_lseek,
 -    .write	= rc_proc_write_an,
 -    .release    = single_release,
-+static const struct proc_ops rc_proc_an_fops = {
-+    .proc_open    = rc_proc_an_open,
-+    .proc_read    = seq_read,
-+    .proc_lseek   = seq_lseek,
-+    .proc_write   = rc_proc_write_an,
-+    .proc_release = single_release,
- };
+-};
++static const rc_proc_ops_t rc_proc_an_fops = RC_PROC_OPS(
++    rc_proc_an_open,
++    seq_read,
++    seq_lseek,
++    rc_proc_write_an,
++    single_release);
  
  static ssize_t
-@@ -1715,13 +1711,12 @@ rc_proc_zpodd_open(struct inode *inode, struct file *file)
+ rc_proc_write_zpodd(struct file *file, const char __user *buffer,
+@@ -1715,14 +1726,12 @@ rc_proc_zpodd_open(struct inode *inode, struct file *file)
      return single_open(file, rc_proc_show_hex, &RC_EnableZPODD);
  }
  
@@ -93,16 +135,17 @@ index 587bf6d..19a81d9 100644
 -    .llseek     = seq_lseek,
 -    .write	    = rc_proc_write_zpodd,
 -    .release    = single_release,
-+static const struct proc_ops rc_proc_zpodd_fops = {
-+    .proc_open    = rc_proc_zpodd_open,
-+    .proc_read    = seq_read,
-+    .proc_lseek   = seq_lseek,
-+    .proc_write   = rc_proc_write_zpodd,
-+    .proc_release = single_release,
- };
+-};
++static const rc_proc_ops_t rc_proc_zpodd_fops = RC_PROC_OPS(
++    rc_proc_zpodd_open,
++    seq_read,
++    seq_lseek,
++    rc_proc_write_zpodd,
++    single_release);
  
  static ssize_t
-@@ -1746,13 +1741,12 @@ rc_proc_delay_open(struct inode *inode, struct file *file)
+ rc_proc_write_delay(struct file *file, const char __user *buffer,
+@@ -1746,14 +1755,12 @@ rc_proc_delay_open(struct inode *inode, struct file *file)
      return single_open(file, rc_proc_show_int, &rc_suspend_delay);
  }
  
@@ -113,16 +156,17 @@ index 587bf6d..19a81d9 100644
 -    .llseek     = seq_lseek,
 -    .write	    = rc_proc_write_delay,
 -    .release    = single_release,
-+static const struct proc_ops rc_proc_delay_fops = {
-+    .proc_open    = rc_proc_delay_open,
-+    .proc_read    = seq_read,
-+    .proc_lseek   = seq_lseek,
-+    .proc_write   = rc_proc_write_delay,
-+    .proc_release = single_release,
- };
+-};
++static const rc_proc_ops_t rc_proc_delay_fops = RC_PROC_OPS(
++    rc_proc_delay_open,
++    seq_read,
++    seq_lseek,
++    rc_proc_write_delay,
++    single_release);
  
  static int
-@@ -1768,12 +1762,11 @@ rc_proc_version_open(struct inode *inode, struct file *file)
+ rc_proc_version_show(struct seq_file *sfile, void *v)
+@@ -1768,13 +1775,12 @@ rc_proc_version_open(struct inode *inode, struct file *file)
      return single_open(file, rc_proc_version_show, NULL);
  }
  
@@ -132,15 +176,17 @@ index 587bf6d..19a81d9 100644
 -    .read       = seq_read,
 -    .llseek     = seq_lseek,
 -    .release    = single_release,
-+static const struct proc_ops rc_proc_version_fops = {
-+    .proc_open    = rc_proc_version_open,
-+    .proc_read    = seq_read,
-+    .proc_lseek   = seq_lseek,
-+    .proc_release = single_release,
- };
+-};
++static const rc_proc_ops_t rc_proc_version_fops = RC_PROC_OPS(
++    rc_proc_version_open,
++    seq_read,
++    seq_lseek,
++    NULL,
++    single_release);
  
  static int
-@@ -1803,19 +1796,18 @@ rc_proc_stats_open(struct inode *inode, struct file *file)
+ rc_proc_stats_show(struct seq_file *sfile, void *v)
+@@ -1803,19 +1809,18 @@ rc_proc_stats_open(struct inode *inode, struct file *file)
      return single_open(file, rc_proc_stats_show, NULL);
  }
  
@@ -150,24 +196,25 @@ index 587bf6d..19a81d9 100644
 -    .read       = seq_read,
 -    .llseek     = seq_lseek,
 -    .release    = single_release,
-+static const struct proc_ops rc_proc_stats_fops = {
-+    .proc_open    = rc_proc_stats_open,
-+    .proc_read    = seq_read,
-+    .proc_lseek   = seq_lseek,
-+    .proc_release = single_release,
- };
+-};
++static const rc_proc_ops_t rc_proc_stats_fops = RC_PROC_OPS(
++    rc_proc_stats_open,
++    seq_read,
++    seq_lseek,
++    NULL,
++    single_release);
  
  static struct proc_dir_entry *proc_parent = NULL;
  
  static const struct rc_proc_entry {
      const char            *name;
 -    const struct file_operations  *fops;
-+    const struct proc_ops *fops;
++    const rc_proc_ops_t   *fops;
  } rc_proc_entries[] = {
      { "dipm", &rc_proc_dipm_fops },
      { "hipm", &rc_proc_hipm_fops },
 diff --git a/rc_msg.c b/rc_msg.c
-index 579cf67..fb442d8 100644
+index 579cf67..7532f80 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
 @@ -25,6 +25,7 @@
@@ -178,23 +225,31 @@ index 579cf67..fb442d8 100644
  #include "rc_ahci.h"
  
  int  rc_setup_communications(void);
-@@ -209,7 +210,7 @@ int32_t
+@@ -208,24 +209,15 @@ MODULE_PARM_DESC (SmartPollInterval, "SMART poll interval in seconds");
+ int32_t
  rc_vprintf(uint32_t severity, const char *format, va_list ar)
  {
- #if LINUX_VERSION_CODE >= KERNEL_VERSION(5,0,0)
+-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5,0,0)
 -	struct timespec ts;
+-#else
+-	struct timeval tv;
+-#endif
 +	struct timespec64 ts;
- #else
- 	struct timeval tv;
- #endif
-@@ -220,8 +221,8 @@ rc_vprintf(uint32_t severity, const char *format, va_list ar)
+ 	static int rc_saw_newline=1;
+ 
+ 	if (severity > rc_msg_level)
+ 		return 0;
  
          if (severity && rc_saw_newline) {
- #if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0))
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0))
 -		getnstimeofday(&ts);
 -		printk("rcraid: (%li.%06li) ", ts.tv_sec, ts.tv_nsec / 1000);
+-#else
+-		do_gettimeofday(&tv);
+-		printk("rcraid: (%li.%06li) ", tv.tv_sec, tv.tv_usec);
+-#endif
 +		ktime_get_real_ts64(&ts);
-+		printk("rcraid: (%lli.%06li) ", ts.tv_sec, ts.tv_nsec / 1000);
- #else
- 		do_gettimeofday(&tv);
- 		printk("rcraid: (%li.%06li) ", tv.tv_sec, tv.tv_usec);
++		printk("rcraid: (%lli.%06li) ", (long long)ts.tv_sec, ts.tv_nsec / 1000);
+ 	}
+ 
+         rc_saw_newline = strchr(format, '\n') ? 1 : 0;

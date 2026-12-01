@@ -1,5 +1,5 @@
 diff --git a/rc_msg.c b/rc_msg.c
-index ab701aa..9f60a3f 100644
+index d93dfc7..611c364 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
 @@ -81,7 +81,13 @@ static struct rc_interface_s *rc_interface_header = &RC_OurInterfaceStruct;
@@ -26,7 +26,7 @@ index ab701aa..9f60a3f 100644
  #if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,19)
  			    ,struct pt_regs *pt_regs
  #endif
-@@ -2556,7 +2562,7 @@ rc_msg_stats(char *buf, int buf_size)
+@@ -2547,7 +2553,7 @@ rc_msg_stats(char *buf, int buf_size)
  	return(cnt);
  }
  
@@ -35,7 +35,7 @@ index ab701aa..9f60a3f 100644
  #if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,19)
  			   ,struct pt_regs *pt_regs
  #endif
-@@ -2580,7 +2586,7 @@ static void rc_sysrq_intr (int key
+@@ -2571,7 +2577,7 @@ static void rc_sysrq_intr (int key
  	rc_printk(RC_ALERT, "scheduling tasklet interrupt\n");
  }
  
