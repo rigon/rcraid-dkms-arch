@@ -1,8 +1,8 @@
 diff --git a/rc.h b/rc.h
-index daaa4a5..d911694 100644
+index 50a14f1..00a4cf2 100644
 --- a/rc.h
 +++ b/rc.h
-@@ -56,6 +56,10 @@
+@@ -59,6 +59,10 @@
  #ifndef HAVE_TIMER_DELETE_SYNC
  #define timer_delete_sync del_timer_sync
  #endif
@@ -27,7 +27,7 @@ index d604a1e..780c337 100644
  #endif
  	up(&state->rc_timeout_sema);
 diff --git a/rc_msg.c b/rc_msg.c
-index 3eea472..e7df5a0 100644
+index dc4ce73..aa4230c 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
 @@ -1299,7 +1299,7 @@ rc_msg_timer(struct timer_list * t)
@@ -39,7 +39,7 @@ index 3eea472..e7df5a0 100644
  #endif
  
  	if ((state->state & ENABLE_TIMER) == 0)
-@@ -2402,7 +2402,7 @@ rc_msg_timeout_done(struct timer_list * t)
+@@ -2400,7 +2400,7 @@ rc_msg_timeout_done(struct timer_list * t)
  	state = (rc_softstate_t *)data;
  	init_timer(&state->msg_timeout);
  #else

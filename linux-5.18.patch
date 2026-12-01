@@ -29,7 +29,7 @@ index bbe6ba9..cbcf45e 100644
  				    adapter->private_mem.vaddr,
  				    adapter->private_mem.dma_address);
 diff --git a/rc_msg.c b/rc_msg.c
-index 1160c3c..ca66dd6 100644
+index 985f076..ab701aa 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
 @@ -1113,9 +1113,10 @@ rc_msg_init(rc_softstate_t *state)
@@ -45,7 +45,7 @@ index 1160c3c..ca66dd6 100644
  
  		if (addr == (void *)0) {
  			rc_printk(RC_ERROR,"rc_msg_init: can not alloc %d bytes of per "
-@@ -2193,7 +2194,7 @@ rc_msg_get_dma_memory(alloc_dma_address_t *dma_address)
+@@ -2191,7 +2192,7 @@ rc_msg_get_dma_memory(alloc_dma_address_t *dma_address)
      dmaHandle = (dma_addr_t*) &dma_address->dmaHandle;
  
  
@@ -54,7 +54,7 @@ index 1160c3c..ca66dd6 100644
  
      if (dma_address->cpu_addr)
      {
-@@ -2204,7 +2205,7 @@ rc_msg_get_dma_memory(alloc_dma_address_t *dma_address)
+@@ -2202,7 +2203,7 @@ rc_msg_get_dma_memory(alloc_dma_address_t *dma_address)
  void
  rc_msg_free_dma_memory(rc_adapter_t	*adapter, void *cpu_addr, dma_addr_t dmaHandle, rc_uint32_t bytes)
  {
@@ -63,7 +63,7 @@ index 1160c3c..ca66dd6 100644
  }
  
  void
-@@ -2293,7 +2294,7 @@ rc_msg_map_mem(struct map_memory_s *map)
+@@ -2291,7 +2292,7 @@ rc_msg_map_mem(struct map_memory_s *map)
  			if (len < len_mapped)
  				len_mapped = len;
  
@@ -72,7 +72,7 @@ index 1160c3c..ca66dd6 100644
              if (dma_mapping_error(&adapter->pdev->dev, map->physical_address))
              {
                  map->number_bytes = 0;
-@@ -2304,7 +2305,7 @@ rc_msg_map_mem(struct map_memory_s *map)
+@@ -2302,7 +2303,7 @@ rc_msg_map_mem(struct map_memory_s *map)
      } else if ((map->memory_id & MEM_TYPE) == RC_MEM_DMA) {
          vaddr = (void *)(rc_uint_ptr_t)map->address;
  

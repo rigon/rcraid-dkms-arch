@@ -1,19 +1,11 @@
 diff --git a/rc.h b/rc.h
-index c518656..18ab45b 100644
+index abad971..3d70d4d 100644
 --- a/rc.h
 +++ b/rc.h
-@@ -23,6 +23,7 @@
- #define _RC_OSHEADERS_H_
- 
- #include <linux/version.h>
-+#include "rc_conftest.h"
- 
- #include <linux/module.h>
- #if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,15)
-@@ -44,6 +45,10 @@
- #include <scsi/scsi_cmnd.h>
- #include <scsi/scsi_tcq.h>
- #include <scsi/scsi_proto.h>
+@@ -48,6 +48,10 @@
+ #ifndef HAVE_SCSI_CMD_TO_RQ
+ #define scsi_cmd_to_rq(scp) ((scp)->request)
+ #endif
 +/* 5.16 replaced the scsi_cmnd->scsi_done pointer with scsi_done() */
 +#ifndef HAVE_QCMD_LCK_NO_DONE
 +#define scsi_done(scp) ((scp)->scsi_done(scp))
@@ -60,7 +52,7 @@ index 19a81d9..154e617 100644
  #endif
  
 diff --git a/rc_msg.c b/rc_msg.c
-index 4e5071a..3a560ee 100644
+index 6cabaaa..91c378c 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
 @@ -1423,7 +1423,7 @@ rc_msg_send_srb(struct scsi_cmnd * scp)
@@ -72,7 +64,7 @@ index 4e5071a..3a560ee 100644
  		return 0;
  	}
  
-@@ -1873,7 +1873,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
+@@ -1871,7 +1871,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
  		scp->result = DID_OK << 16 | COMMAND_COMPLETE << 8 | SAM_STAT_GOOD;
  
  		GET_IO_REQUEST_LOCK_IRQSAVE(irql);
@@ -81,7 +73,7 @@ index 4e5071a..3a560ee 100644
  		PUT_IO_REQUEST_LOCK_IRQRESTORE(irql);
  		srb->seq_num = -1;
  		kfree(srb);
-@@ -1892,7 +1892,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
+@@ -1890,7 +1890,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
  			  srb->seq_num);
  		scp->result = DID_BAD_TARGET << 16;
  		GET_IO_REQUEST_LOCK_IRQSAVE(irql);
@@ -90,7 +82,7 @@ index 4e5071a..3a560ee 100644
  		PUT_IO_REQUEST_LOCK_IRQRESTORE(irql);
  		srb->seq_num = -1;
  		kfree(srb);
-@@ -1929,7 +1929,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
+@@ -1927,7 +1927,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)
  	}
  
  	GET_IO_REQUEST_LOCK_IRQSAVE(irql);

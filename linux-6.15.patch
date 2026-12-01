@@ -35,10 +35,10 @@ index 3d3f3ce..7f503af 100644
  endif
  
 diff --git a/rc.h b/rc.h
-index 18ab45b..daaa4a5 100644
+index 3d70d4d..50a14f1 100644
 --- a/rc.h
 +++ b/rc.h
-@@ -52,6 +52,10 @@
+@@ -55,6 +55,10 @@
  
  #include <linux/delay.h>
  #include <linux/timer.h>
@@ -50,7 +50,7 @@ index 18ab45b..daaa4a5 100644
  #include <linux/interrupt.h>
  #include <linux/proc_fs.h>
 diff --git a/rc_msg.c b/rc_msg.c
-index 3fd5491..3eea472 100644
+index 5291ec5..dc4ce73 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
 @@ -357,7 +357,7 @@ void rc_msg_suspend(rc_softstate_t *state, rc_adapter_t* adapter)
