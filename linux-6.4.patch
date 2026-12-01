@@ -1,17 +1,5 @@
-diff --git a/rc.h b/rc.h
-index c518656..6c218a6 100644
---- a/rc.h
-+++ b/rc.h
-@@ -23,6 +23,7 @@
- #define _RC_OSHEADERS_H_
- 
- #include <linux/version.h>
-+#include "rc_conftest.h"
- 
- #include <linux/module.h>
- #if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,15)
 diff --git a/rc_init.c b/rc_init.c
-index 5c6defa..b827885 100644
+index 41be373..2b9719c 100644
 --- a/rc_init.c
 +++ b/rc_init.c
 @@ -2640,6 +2640,7 @@ static struct ctl_table rcraid_table[] = {

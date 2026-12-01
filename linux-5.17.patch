@@ -11,7 +11,7 @@ index 4946056..3946b10 100644
  #include <linux/completion.h>
  
 diff --git a/rc_init.c b/rc_init.c
-index 8dd6b55..c80eef1 100644
+index 154e617..bbe6ba9 100644
 --- a/rc_init.c
 +++ b/rc_init.c
 @@ -352,6 +352,7 @@ static Scsi_Host_Template driver_template = {

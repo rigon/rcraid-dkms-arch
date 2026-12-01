@@ -1,5 +1,5 @@
 diff --git a/rc_init.c b/rc_init.c
-index 59ca778..5c6defa 100644
+index cbcf45e..41be373 100644
 --- a/rc_init.c
 +++ b/rc_init.c
 @@ -332,7 +332,6 @@ static Scsi_Host_Template driver_template = {

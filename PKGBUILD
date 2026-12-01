@@ -18,7 +18,7 @@ source=('manual://raid_linux_driver_8_01_00_039_public.zip'
         'linux-5.4.patch'
         'linux-5.6.patch'
         'linux-5.14.patch'
-        'linux-5.15.patch'
+        'linux-5.16.patch'
         'linux-5.17.patch'
         'linux-5.18.patch'
         'linux-6.2.patch'
@@ -37,7 +37,8 @@ source=('manual://raid_linux_driver_8_01_00_039_public.zip'
         'timer_delete_sync.c'
         'sdev_configure.c'
         'sysrq_handler_u8.c'
-        'register_sysctl.c')
+        'register_sysctl.c'
+        'qcmd_lck_no_done.c')
 md5sums=('f5692d2ef952f8c903af90cdd9eb3ce6'
          '6f78c424353ae927e81bcbfec67afece'
          'f2dc5af74a353ae4cf5d6085e5649fb7'
@@ -45,18 +46,18 @@ md5sums=('f5692d2ef952f8c903af90cdd9eb3ce6'
          'b789d0d2d4a86938747a946a9113815e'
          '00a15f49b294bd59f11078e110528722'
          'efb3bb7c13bd305f63a0a9167b1a6d85'
-         'e462eb687bb3ad36a4ecb8744ba44f06'
-         '3bf908cc8446f22b4b2513ce581cfa6a'
-         'a83534ce7c22f87ad38ff329efd4cb84'
-         'bf4a07ea7e87356fbc16bd3b3a1b3b73'
-         '1b011577f23ab6aba7149b7ca1f226a9'
+         '3dcd96358441b02ebb1cd3ffba5c2bb8'
+         'fd8d334bd4f9f1b63b0e718ca11e9415'
+         'e50f60fc9ae58d54beb72e2ead43b309'
+         'bbe55c033d56367da01aa079ffa52529'
+         '7725fc67068dabcd478bb03cbccb2875'
          '01997e968882e17229a800cae2ab1cd6'
          '52e606c5bc7c5a6e04a2c0f25a62ff74'
-         '1e016f4c9bae0327648d5d268f1afe61'
-         '3d68ec3586629be1f8acc34f442dba6f'
-         '233bd999b8a0e318adc954ff0aaa77d3'
-         'fd180039c8bb92b761464311ec3a69ed'
-         '3575a3170cf9dc82e3759a33b7502259'
+         '7ae135d106351f7c88546b2aa3b29ca8'
+         'c7e5e2a5bf5f701ce1f7f71271800ad8'
+         '64fa24c4f5e4323643126a8c94e790de'
+         '16a4724042db2f98b6d22a477e23c7bc'
+         '48dd56a142f218763bbef2ae7d5f8924'
          '57b6fed40f57d3b9cf9a68ca9fb7bb80'
          '566d794788196860362801fbdfb041fe'
          'eca3ff1213b32c5737f65cb02c048c82'
@@ -64,7 +65,8 @@ md5sums=('f5692d2ef952f8c903af90cdd9eb3ce6'
          'a8f49b881b54f920ef2a5b91f064a7f6'
          '504216d496ffe91269685ebdb48dfbf7'
          'a13700ca3f1374c02b4e94f0f87b3be9'
-         'faf3e3da7ef7b8b2b7a3377fd3663168')
+         'faf3e3da7ef7b8b2b7a3377fd3663168'
+         'c7e95fa3e1e9f6fb9a415be59d7d746b')
 
 prepare() {
     rm -rf ${_pkgbase}-${pkgver}
@@ -80,7 +82,7 @@ prepare() {
     patch -Np1 -i ../linux-5.4.patch
     patch -Np1 -i ../linux-5.6.patch
     patch -Np1 -i ../linux-5.14.patch
-    patch -Np1 -i ../linux-5.15.patch
+    patch -Np1 -i ../linux-5.16.patch
     patch -Np1 -i ../linux-5.17.patch
     patch -Np1 -i ../linux-5.18.patch
     patch -Np1 -i ../linux-6.2.patch
@@ -102,6 +104,7 @@ prepare() {
     install -Dm644 ../sdev_configure.c conftest/sdev_configure.c
     install -Dm644 ../sysrq_handler_u8.c conftest/sysrq_handler_u8.c
     install -Dm644 ../register_sysctl.c conftest/register_sysctl.c
+    install -Dm644 ../qcmd_lck_no_done.c conftest/qcmd_lck_no_done.c
 }
 
 package() {

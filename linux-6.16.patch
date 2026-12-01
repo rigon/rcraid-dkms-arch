@@ -1,8 +1,8 @@
 diff --git a/rc.h b/rc.h
-index 2be6ef6..9afc85e 100644
+index daaa4a5..d911694 100644
 --- a/rc.h
 +++ b/rc.h
-@@ -52,6 +52,10 @@
+@@ -56,6 +56,10 @@
  #ifndef HAVE_TIMER_DELETE_SYNC
  #define timer_delete_sync del_timer_sync
  #endif
@@ -14,7 +14,7 @@ index 2be6ef6..9afc85e 100644
  #include <linux/interrupt.h>
  #include <linux/proc_fs.h>
 diff --git a/rc_init.c b/rc_init.c
-index 3c7ebc9..9cf6cc1 100644
+index d604a1e..780c337 100644
 --- a/rc_init.c
 +++ b/rc_init.c
 @@ -2406,7 +2406,7 @@ rc_timeout_done(struct timer_list *t)
