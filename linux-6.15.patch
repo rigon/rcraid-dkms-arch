@@ -50,7 +50,7 @@ index ce7d9ab..68f3e59 100644
  #include <linux/interrupt.h>
  #include <linux/proc_fs.h>
 diff --git a/rc_msg.c b/rc_msg.c
-index 8f5319c..f2d818d 100644
+index c190929..dde7171 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
 @@ -348,7 +348,7 @@ void rc_msg_suspend(rc_softstate_t *state, rc_adapter_t* adapter)

@@ -30,7 +30,6 @@ source=('manual://raid_linux_driver_8_01_00_039_public.zip'
         'linux-6.2.patch'
         'linux-6.4.patch'
         'linux-6.6.patch'
-        'linux-6.9.patch'
         'linux-6.11.patch'
         'linux-6.14.patch'
         'linux-6.15.patch'
@@ -63,15 +62,14 @@ md5sums=('f5692d2ef952f8c903af90cdd9eb3ce6'
          'e7aa6381f60a531f46ac5b6001fabd88'
          '24d1b266fb76a6ba391e434d11ecc392'
          '15224098a710c90007159ee7e7ded44c'
-         '1065f5e19e8a1859da1173aa177d4706'
+         'e3c75853df2c11f9df2699b2ef1389c9'
          'bed49e18864e6bbde5000ac702cf7d42'
          '58d1cfc5b111622b9269597c37b0ae9d'
-         'c0e988555d2e7eb98476409e9b3da23a'
-         '059e4cc8d5b4232a083bcd770e82f8fc'
+         '4d5cbb1c85d9df146fb5d063df39cd63'
          '6635fd9f276974dbdd278227520f4007'
          '06b15141ca2dbc0b2c716896d3e0d7ba'
-         'c35e96befa496b3c143762dd24513c44'
-         'ecf462c76d7e28d9afc77e90a7b095d5'
+         'c98204dc8ebfbec30e8e5213dc64d86b'
+         'd4e87be738ebaeeb0fd7f319f5e711a9'
          'c1300fc6c7ea44b9a4d702546b02e372'
          '57b6fed40f57d3b9cf9a68ca9fb7bb80'
          '1ebe9b69da9c84cfb3173a1056bfba8d'
@@ -114,7 +112,6 @@ prepare() {
     patch -Np1 -i ../linux-6.2.patch
     patch -Np1 -i ../linux-6.4.patch
     patch -Np1 -i ../linux-6.6.patch
-    patch -Np1 -i ../linux-6.9.patch
     patch -Np1 -i ../linux-6.11.patch
     patch -Np1 -i ../linux-6.14.patch
     patch -Np1 -i ../linux-6.15.patch

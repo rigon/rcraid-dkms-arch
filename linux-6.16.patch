@@ -27,7 +27,7 @@ index 3fbb0ee..6981f97 100644
  #endif
  	up(&state->rc_timeout_sema);
 diff --git a/rc_msg.c b/rc_msg.c
-index f2d818d..b0bad37 100644
+index dde7171..16e9d2b 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
 @@ -1290,7 +1290,7 @@ rc_msg_timer(struct timer_list * t)

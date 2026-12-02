@@ -29,7 +29,7 @@ index 07f9461..fcd8659 100644
  				    adapter->private_mem.vaddr,
  				    adapter->private_mem.dma_address);
 diff --git a/rc_msg.c b/rc_msg.c
-index ed63b7b..b4e234c 100644
+index ed63b7b..f6b0887 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
 @@ -1104,9 +1104,10 @@ rc_msg_init(rc_softstate_t *state)
@@ -81,3 +81,12 @@ index ed63b7b..b4e234c 100644
          if (dma_mapping_error(&adapter->pdev->dev, map->physical_address))
          {
              map->number_bytes = 0;
+@@ -2420,7 +2421,7 @@ rc_msg_access_ok(rc_access_ok_t accessOk)
+ #ifdef VERIFY_WRITE	/* before 5.0 */
+     accessOk.returnStatus = access_ok( VERIFY_WRITE , accessOk.access_location, accessOk.access_size);
+ #else
+-    accessOk.returnStatus = access_ok( accessOk.access_location, accessOk.access_size);
++    accessOk.returnStatus = access_ok((void __user *)(uintptr_t)accessOk.access_location, accessOk.access_size);
+ #endif
+ }
+ 
