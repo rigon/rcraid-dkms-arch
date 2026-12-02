@@ -1,5 +1,5 @@
 diff --git a/rc_msg.c b/rc_msg.c
-index 7532f80..89e1532 100644
+index 903b331..201be3a 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
 @@ -1859,7 +1859,7 @@ rc_msg_srb_complete(struct rc_srb_s *srb)

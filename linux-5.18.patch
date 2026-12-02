@@ -1,8 +1,8 @@
 diff --git a/rc_init.c b/rc_init.c
-index c3fc00a..ecde292 100644
+index 07f9461..fcd8659 100644
 --- a/rc_init.c
 +++ b/rc_init.c
-@@ -524,12 +524,12 @@ rc_init_adapter(struct pci_dev *dev, const struct pci_device_id *id)
+@@ -530,12 +530,12 @@ rc_init_adapter(struct pci_dev *dev, const struct pci_device_id *id)
  	/*
  	 * set dma_mask to 64 bit capabilities but if that fails, try 32 bit
  	 */
@@ -19,7 +19,7 @@ index c3fc00a..ecde292 100644
  		rc_printk(RC_NOTE, RC_DRIVER_NAME ": %s 64 bit DMA disabled\n",
  			  __FUNCTION__);
  	} else {
-@@ -903,7 +903,7 @@ rc_shutdown_adapter(rc_adapter_t *adapter)
+@@ -909,7 +909,7 @@ rc_shutdown_adapter(rc_adapter_t *adapter)
  	rc_printk(RC_DEBUG, "%s: free private_mem 0x%p\n",
  		  __FUNCTION__, adapter->private_mem.vaddr);
  	if (adapter->private_mem.vaddr)  {
@@ -29,7 +29,7 @@ index c3fc00a..ecde292 100644
  				    adapter->private_mem.vaddr,
  				    adapter->private_mem.dma_address);
 diff --git a/rc_msg.c b/rc_msg.c
-index 32b707b..d93dfc7 100644
+index ed63b7b..b4e234c 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
 @@ -1104,9 +1104,10 @@ rc_msg_init(rc_softstate_t *state)

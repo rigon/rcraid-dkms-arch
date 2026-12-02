@@ -1,0 +1,12 @@
+diff --git a/rc_mem_ops.c b/rc_mem_ops.c
+index 0abeca6..8e312ba 100644
+--- a/rc_mem_ops.c
++++ b/rc_mem_ops.c
+@@ -19,6 +19,7 @@
+  *
+  ****************************************************************************/
+ 
++#include "linux/signal.h"	/* 4.11 dropped it from linux/sched.h */
+ #include "linux/vmalloc.h"
+ #include "linux/wait.h"
+ #include "linux/sched.h"

@@ -1,5 +1,5 @@
 diff --git a/rc.h b/rc.h
-index abad971..3d70d4d 100644
+index 861e172..ce7d9ab 100644
 --- a/rc.h
 +++ b/rc.h
 @@ -48,6 +48,10 @@
@@ -14,10 +14,10 @@ index abad971..3d70d4d 100644
  #include <linux/delay.h>
  #include <linux/timer.h>
 diff --git a/rc_init.c b/rc_init.c
-index 2b29485..72525ab 100644
+index 434b727..61ca85c 100644
 --- a/rc_init.c
 +++ b/rc_init.c
-@@ -180,8 +180,10 @@ int         rc_bios_params(struct scsi_device *sdev, struct block_device *bdev,
+@@ -186,8 +186,10 @@ int         rc_bios_params(struct scsi_device *sdev, struct block_device *bdev,
  
  #if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,36)
  int         rc_queue_cmd(struct scsi_cmnd * scp, void (*CompletionRoutine) (struct scsi_cmnd *));
@@ -29,7 +29,7 @@ index 2b29485..72525ab 100644
  #endif
  
  #ifdef RC_AHCI_SUPPORT
-@@ -1384,17 +1386,18 @@ int rc_mpt2_shutdown(rc_adapter_t *adapter)
+@@ -1390,17 +1392,18 @@ int rc_mpt2_shutdown(rc_adapter_t *adapter)
  
  #if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,36)
  int rc_queue_cmd (struct scsi_cmnd * scp, void (*CompletionRoutine) (struct scsi_cmnd *))
@@ -52,7 +52,7 @@ index 2b29485..72525ab 100644
  #endif
  
 diff --git a/rc_msg.c b/rc_msg.c
-index 40080ad..3ad82bc 100644
+index 05d08c9..983f4bf 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
 @@ -1414,7 +1414,7 @@ rc_msg_send_srb(struct scsi_cmnd * scp)

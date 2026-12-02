@@ -14,7 +14,12 @@ optdepends=('linux-headers: build the module for linux'
 source=('manual://raid_linux_driver_8_01_00_039_public.zip'
         'dkms.conf'
         'whitespace.patch'
+        'fixes.patch'
+        'linux-4.11.patch'
         'linux-4.15.patch'
+        'linux-4.17.patch'
+        'linux-5.0.patch'
+        'linux-5.1.patch'
         'linux-5.4.patch'
         'linux-5.6.patch'
         'linux-5.14.patch'
@@ -41,29 +46,35 @@ source=('manual://raid_linux_driver_8_01_00_039_public.zip'
         'register_sysctl.c'
         'qcmd_lck_no_done.c'
         'scsi_cmd_to_rq.c'
-        'proc_ops.c')
+        'proc_ops.c'
+        'ioctl_unsigned_cmd.c')
 md5sums=('f5692d2ef952f8c903af90cdd9eb3ce6'
          '6f78c424353ae927e81bcbfec67afece'
          'f2dc5af74a353ae4cf5d6085e5649fb7'
-         '91f3d53dae1cded41d53d3ea9731ae84'
+         'cb665bb9d1ad7c5d27951439150ef415'
+         '551388dfb751d7f2fc601dd9a1310798'
+         'b9e83330a60a780035c0fa6050d7dc09'
+         'c81d128d2120872f05a97b19534bcefd'
+         '2d8115dc8c2c96469e25f7827659b01b'
+         '57155745cfe883f606771c84f02c1dee'
          'b789d0d2d4a86938747a946a9113815e'
-         '6a505f040c09099720ac35836eaa4173'
-         '387924da1668f63d6920697a88db1dd1'
-         'a8e303b10d632a917e5fb5cf3c21ff87'
-         '25620c5c019b07958cd3fb381e3b3c53'
-         '8a0851e0d867c7c6365a342306251f23'
-         'c662432aece40dd8d4544e0e543c3eeb'
-         '3b9fece00ebe514648e36c8731cf22b6'
-         'd7f16aeebdf0aed46920ecafb926b1ef'
-         '7197c4daa0b68fd7708a7e7b51d0e377'
-         'b8a9e571827207fa548917778dfc9773'
-         '53c893ff121fd3364ee6685037ce4490'
-         '1e420fd92c242d6f6b89e1ca8b5153f9'
-         'f771706db54c1a05a72194ab3690e340'
-         'f7649e95d42b3bd5cb42e83bb061c46f'
-         '7c3823f7e48ac263ac46bf9a49f5da06'
+         'f874202544e9c9604f822e5bb9d99bff'
+         'cff146da0170afd8a328c10441544b38'
+         'e7aa6381f60a531f46ac5b6001fabd88'
+         '24d1b266fb76a6ba391e434d11ecc392'
+         '15224098a710c90007159ee7e7ded44c'
+         '1065f5e19e8a1859da1173aa177d4706'
+         'bed49e18864e6bbde5000ac702cf7d42'
+         '58d1cfc5b111622b9269597c37b0ae9d'
+         'c0e988555d2e7eb98476409e9b3da23a'
+         '059e4cc8d5b4232a083bcd770e82f8fc'
+         '6635fd9f276974dbdd278227520f4007'
+         '06b15141ca2dbc0b2c716896d3e0d7ba'
+         'c35e96befa496b3c143762dd24513c44'
+         'ecf462c76d7e28d9afc77e90a7b095d5'
+         'c1300fc6c7ea44b9a4d702546b02e372'
          '57b6fed40f57d3b9cf9a68ca9fb7bb80'
-         '566d794788196860362801fbdfb041fe'
+         '1ebe9b69da9c84cfb3173a1056bfba8d'
          'eca3ff1213b32c5737f65cb02c048c82'
          '57fee6796fe58c9aafb7edc665950d90'
          'a8f49b881b54f920ef2a5b91f064a7f6'
@@ -72,7 +83,8 @@ md5sums=('f5692d2ef952f8c903af90cdd9eb3ce6'
          'faf3e3da7ef7b8b2b7a3377fd3663168'
          'c7e95fa3e1e9f6fb9a415be59d7d746b'
          '17ffff58b7c85e2a00635c26d3a9b081'
-         '2d2cc1308e652d9c8352a70be9e24000')
+         '2d2cc1308e652d9c8352a70be9e24000'
+         'ab3b0a79d4e6139da8420c5ede9a533f')
 
 prepare() {
     rm -rf ${_pkgbase}-${pkgver}
@@ -83,8 +95,15 @@ prepare() {
     # Whitespace cleanup
     patch -Np1 -i ../whitespace.patch
 
+    # Fixes unrelated to kernel versions
+    patch -Np1 -i ../fixes.patch
+
     # Patching the source code
+    patch -Np1 -i ../linux-4.11.patch
     patch -Np1 -i ../linux-4.15.patch
+    patch -Np1 -i ../linux-4.17.patch
+    patch -Np1 -i ../linux-5.0.patch
+    patch -Np1 -i ../linux-5.1.patch
     patch -Np1 -i ../linux-5.4.patch
     patch -Np1 -i ../linux-5.6.patch
     patch -Np1 -i ../linux-5.14.patch
@@ -114,6 +133,7 @@ prepare() {
     install -Dm644 ../qcmd_lck_no_done.c conftest/qcmd_lck_no_done.c
     install -Dm644 ../scsi_cmd_to_rq.c conftest/scsi_cmd_to_rq.c
     install -Dm644 ../proc_ops.c conftest/proc_ops.c
+    install -Dm644 ../ioctl_unsigned_cmd.c conftest/ioctl_unsigned_cmd.c
 }
 
 package() {

@@ -1,8 +1,8 @@
 diff --git a/rc_init.c b/rc_init.c
-index 3de7d83..72474f6 100644
+index 2b39f4a..8a75033 100644
 --- a/rc_init.c
 +++ b/rc_init.c
-@@ -2650,7 +2650,9 @@ static struct ctl_table rcraid_table[] = {
+@@ -2656,7 +2656,9 @@ static struct ctl_table rcraid_table[] = {
  	  .mode		= 0644,
  	  .proc_handler	= &proc_dointvec
  	},

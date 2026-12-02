@@ -1,8 +1,8 @@
 diff --git a/rc_init.c b/rc_init.c
-index 72474f6..a7006ec 100644
+index 8a75033..3fbb0ee 100644
 --- a/rc_init.c
 +++ b/rc_init.c
-@@ -174,7 +174,11 @@ void        rc_timeout_done(unsigned long data);
+@@ -180,7 +180,11 @@ void        rc_timeout_done(unsigned long data);
  #else
  void        rc_timeout_done(struct timer_list * t);
  #endif
@@ -14,8 +14,8 @@ index 72474f6..a7006ec 100644
  int         rc_bios_params(struct scsi_device *sdev, struct block_device *bdev,
  			   sector_t capacity, int geom[]);
  
-@@ -350,7 +354,11 @@ static Scsi_Host_Template driver_template = {
- #if LINUX_VERSION_CODE < KERNEL_VERSION(5, 0, 0)
+@@ -356,7 +360,11 @@ static Scsi_Host_Template driver_template = {
+ #ifdef ENABLE_CLUSTERING	/* removed in 5.0 */
  	.use_clustering =          ENABLE_CLUSTERING,
  #endif
 +#ifndef HAVE_SDEV_CONFIGURE
@@ -26,7 +26,7 @@ index 72474f6..a7006ec 100644
  	.cmd_size =                sizeof(rc_pcmd_t),
  };
  
-@@ -1964,7 +1972,11 @@ rc_bios_params (struct scsi_device *sdev,
+@@ -1970,7 +1978,11 @@ rc_bios_params (struct scsi_device *sdev,
   *  A queue depth of one automatically disables tagged queueing.
   */
  static int

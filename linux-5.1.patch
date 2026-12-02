@@ -1,0 +1,40 @@
+diff --git a/rc.h b/rc.h
+index bb57ea8..5d642c9 100644
+--- a/rc.h
++++ b/rc.h
+@@ -23,6 +23,7 @@
+ #define _RC_OSHEADERS_H_
+ 
+ #include <linux/version.h>
++#include "rc_conftest.h"
+ 
+ #include <linux/module.h>
+ #if LINUX_VERSION_CODE < KERNEL_VERSION(2,6,15)
+diff --git a/rc_init.c b/rc_init.c
+index d31efeb..c9754a4 100644
+--- a/rc_init.c
++++ b/rc_init.c
+@@ -165,7 +165,13 @@ static int  rc_eh_bus_reset(struct scsi_cmnd * scmd);
+ static int  rc_eh_hba_reset(struct scsi_cmnd * scmd);
+ 
+ void        rc_shutdown_adapter(rc_adapter_t *adapter);
+-int         rc_ioctl(struct scsi_device * scsi_dev_ptr, int cmd, void *arg);
++/* 5.1 changed the SCSI host ioctl cmd from int to unsigned int */
++#ifdef HAVE_IOCTL_UNSIGNED_CMD
++typedef unsigned int rc_ioctl_cmd_t;
++#else
++typedef int rc_ioctl_cmd_t;
++#endif
++int         rc_ioctl(struct scsi_device * scsi_dev_ptr, rc_ioctl_cmd_t cmd, void *arg);
+ void        rc_dump_scp(struct scsi_cmnd * scp);
+ const char *rc_info(struct Scsi_Host *host_ptr);
+ void        rc_timeout(int to);
+@@ -1969,7 +1975,7 @@ rc_slave_cfg(struct scsi_device *sdev)
+ 
+ int
+ rc_ioctl (struct scsi_device * scsi_dev_ptr,
+-	  int cmd,
++	  rc_ioctl_cmd_t cmd,
+ 	  void *arg)
+ {
+ 	char direction = 'w';

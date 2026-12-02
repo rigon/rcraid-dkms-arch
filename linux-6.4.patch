@@ -1,8 +1,8 @@
 diff --git a/rc_init.c b/rc_init.c
-index 324261f..3de7d83 100644
+index def7930..2b39f4a 100644
 --- a/rc_init.c
 +++ b/rc_init.c
-@@ -2653,6 +2653,7 @@ static struct ctl_table rcraid_table[] = {
+@@ -2659,6 +2659,7 @@ static struct ctl_table rcraid_table[] = {
  	{ }
  };
  
@@ -10,7 +10,7 @@ index 324261f..3de7d83 100644
  static struct ctl_table rcraid_dir_table[] = {
  	{ .procname	= "rcraid",
  	  .mode		= 0555,
-@@ -2673,6 +2674,7 @@ static struct ctl_table rcraid_root_table[] = {
+@@ -2679,6 +2680,7 @@ static struct ctl_table rcraid_root_table[] = {
  	  .child	= rcraid_scsi_dir_table },
  	{ }
  };
@@ -18,7 +18,7 @@ index 324261f..3de7d83 100644
  
  static struct ctl_table_header *rcraid_sysctl_hdr;
  
-@@ -2694,7 +2696,9 @@ static int __init rcraid_init(void)
+@@ -2700,7 +2702,9 @@ static int __init rcraid_init(void)
  	if (err != 0)
  		return err;
  

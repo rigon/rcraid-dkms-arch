@@ -1,0 +1,58 @@
+diff --git a/rc_init.c b/rc_init.c
+index fb353e7..d31efeb 100644
+--- a/rc_init.c
++++ b/rc_init.c
+@@ -346,7 +346,9 @@ static Scsi_Host_Template driver_template = {
+ #if LINUX_VERSION_CODE == KERNEL_VERSION(2,6,24)
+ 	.use_sg_chaining =         ENABLE_SG_CHAINING,
+ #endif
++#ifdef ENABLE_CLUSTERING	/* removed in 5.0 */
+ 	.use_clustering =          ENABLE_CLUSTERING,
++#endif
+ 	.slave_configure =         rc_slave_cfg,
+ };
+ 
+diff --git a/rc_msg.c b/rc_msg.c
+index 028fde2..903b331 100644
+--- a/rc_msg.c
++++ b/rc_msg.c
+@@ -25,6 +25,7 @@
+ #include "asm/msr.h"
+ #include <linux/page-flags.h>
+ #include <linux/vmalloc.h>
++#include <linux/timekeeping.h>
+ #include "rc_ahci.h"
+ 
+ int  rc_setup_communications(void);
+@@ -208,15 +209,15 @@ MODULE_PARM_DESC (SmartPollInterval, "SMART poll interval in seconds");
+ int32_t
+ rc_vprintf(uint32_t severity, const char *format, va_list ar)
+ {
+-	struct timeval tv;
++	struct timespec64 ts;
+ 	static int rc_saw_newline=1;
+ 
+ 	if (severity > rc_msg_level)
+ 		return 0;
+ 
+         if (severity && rc_saw_newline) {
+-		do_gettimeofday(&tv);
+-		printk("rcraid: (%li.%06li) ", tv.tv_sec, tv.tv_usec);
++		ktime_get_real_ts64(&ts);
++		printk("rcraid: (%lli.%06li) ", (long long)ts.tv_sec, ts.tv_nsec / 1000);
+ 	}
+ 
+         rc_saw_newline = strchr(format, '\n') ? 1 : 0;
+@@ -2412,8 +2413,11 @@ rc_msg_timeout( int to)
+ void
+ rc_msg_access_ok(rc_access_ok_t accessOk)
+ {
+-
++#ifdef VERIFY_WRITE	/* before 5.0 */
+     accessOk.returnStatus = access_ok( VERIFY_WRITE , accessOk.access_location, accessOk.access_size);
++#else
++    accessOk.returnStatus = access_ok( accessOk.access_location, accessOk.access_size);
++#endif
+ }
+ 
+ 

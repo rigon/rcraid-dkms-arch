@@ -11,10 +11,10 @@ index 4946056..3946b10 100644
  #include <linux/completion.h>
  
 diff --git a/rc_init.c b/rc_init.c
-index 72525ab..c3fc00a 100644
+index 61ca85c..07f9461 100644
 --- a/rc_init.c
 +++ b/rc_init.c
-@@ -352,6 +352,7 @@ static Scsi_Host_Template driver_template = {
+@@ -358,6 +358,7 @@ static Scsi_Host_Template driver_template = {
  	.use_clustering =          ENABLE_CLUSTERING,
  #endif
  	.slave_configure =         rc_slave_cfg,
@@ -22,7 +22,7 @@ index 72525ab..c3fc00a 100644
  };
  
  /*
-@@ -1422,19 +1423,21 @@ int rc_queue_cmd_lck (struct scsi_cmnd * scp)
+@@ -1428,19 +1429,21 @@ int rc_queue_cmd_lck (struct scsi_cmnd * scp)
  int
  rc_eh_abort_cmd (struct scsi_cmnd * scp)
  {
@@ -47,7 +47,7 @@ index 72525ab..c3fc00a 100644
  		rc_printk(RC_WARN, "rc_eh_abort_cmd: srb already completed\n");
  		// most likely here because we already processed srb
 diff --git a/rc_msg.c b/rc_msg.c
-index 3ad82bc..32b707b 100644
+index 983f4bf..ed63b7b 100644
 --- a/rc_msg.c
 +++ b/rc_msg.c
 @@ -1390,6 +1390,7 @@ int

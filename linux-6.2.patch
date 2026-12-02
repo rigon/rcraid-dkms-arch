@@ -1,8 +1,8 @@
 diff --git a/rc_init.c b/rc_init.c
-index ecde292..324261f 100644
+index fcd8659..def7930 100644
 --- a/rc_init.c
 +++ b/rc_init.c
-@@ -332,7 +332,6 @@ static Scsi_Host_Template driver_template = {
+@@ -338,7 +338,6 @@ static Scsi_Host_Template driver_template = {
  	.module =                  THIS_MODULE,
  	.name =                    RC_DRIVER_NAME,
  	.proc_name =               RC_DRIVER_NAME,
@@ -10,7 +10,7 @@ index ecde292..324261f 100644
  	.info =                    rc_info,
  	.ioctl =                   rc_ioctl,
  	.queuecommand =            rc_queue_cmd,
-@@ -767,8 +766,6 @@ rc_init_host(struct pci_dev *pdev)
+@@ -773,8 +772,6 @@ rc_init_host(struct pci_dev *pdev)
  	host_ptr->unique_id = 0;
  	host_ptr->this_id = -1;  /* SCSI Id for the adapter itself */
  

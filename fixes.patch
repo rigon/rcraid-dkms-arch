@@ -1,0 +1,95 @@
+diff --git a/Makefile b/Makefile
+index 54ae5d6..bc1bdee 100644
+--- a/Makefile
++++ b/Makefile
+@@ -20,7 +20,7 @@ RC_HOST=$(shell /bin/hostname)
+ RC_USER=$(shell whoami)
+ RC_DATE=$(shell /bin/date)
+ RC_BUILD_DATE=$(shell /bin/date +'%b %d %Y')
+-PLATFORM=$(shell uname -i)
++PLATFORM=$(shell uname -m)
+ 
+ EXTRA_CFLAGS += -D__LINUX__
+ EXTRA_CFLAGS += -DRC_AHCI_SUPPORT -DRC_AMD_AHCI -DRC_AHCI_AUTOSENSE
+@@ -89,7 +89,7 @@ ibanner:
+ 
+ obj-m := rcraid.o
+ 
+-rcraid-objs := rc_init.o rc_msg.o rc_mem_ops.o rc_event.o rc_config.o rcblob.${PLATFORM} \
++rcraid-objs := rc_init.o rc_msg.o rc_mem_ops.o rc_event.o rc_config.o rcblob.${PLATFORM}.o \
+ 	       vers.o
+ 
+ .PHONY:	$(obj)/vers.c
+@@ -98,6 +98,7 @@ $(obj)/vers.c:
+ 
+ # hack to avoid warning about missing .rcblob.cmd file when modpost tries to
+ # find all the sources
+-.PHONY: $(obj)/rcblob.${PLATFORM}
+-$(obj)/rcblob.${PLATFORM}:
++.PHONY: $(obj)/rcblob.${PLATFORM}.o
++$(obj)/rcblob.${PLATFORM}.o:
++	ln -sf `basename $@ .o` $@
+ 	@( echo "cmd_$@ := true"; echo "dep_$@ := \\"; echo "	$@ \\"; echo "" ) > $(obj)/.`basename $@`.cmd
+diff --git a/common_shell b/common_shell
+index a19f700..5984489 100644
+--- a/common_shell
++++ b/common_shell
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/bin/bash
+ 
+ # Common shell routines used by the top level install script (SDK and driver
+ # disks) and also from the OS specific scripts in the SDK (also contains
+diff --git a/install_rh b/install_rh
+index bf65ab2..ce27e26 100644
+--- a/install_rh
++++ b/install_rh
+@@ -1,4 +1,4 @@
+-#!/bin/sh 
++#!/bin/bash
+ 
+ #  Script to install the driver into the /lib/modules tree for RedHat distros. 
+ #  By default new drivers will be installed for the currently running kernel.
+diff --git a/install_suse b/install_suse
+index e822289..57b7aa3 100644
+--- a/install_suse
++++ b/install_suse
+@@ -1,4 +1,4 @@
+-#!/bin/sh 
++#!/bin/bash
+ 
+ #  Script to install the driver into the /lib/modules tree for SuSE distros. 
+ #  By default new drivers will be installed for the currently running kernel.
+diff --git a/rc.h b/rc.h
+index 820b5b7..bb57ea8 100644
+--- a/rc.h
++++ b/rc.h
+@@ -19,7 +19,7 @@
+  *
+  ****************************************************************************/
+ 
+-#ifndef _BC_OSHEADERS_H_
++#ifndef _RC_OSHEADERS_H_
+ #define _RC_OSHEADERS_H_
+ 
+ #include <linux/version.h>
+diff --git a/uninstall_rh b/uninstall_rh
+index f271181..3bcf2e2 100644
+--- a/uninstall_rh
++++ b/uninstall_rh
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/bin/bash
+ 
+ #
+ # Script to remove the driver(s) from an existing SuSE linux install
+diff --git a/uninstall_suse b/uninstall_suse
+index 7dc9a77..0cd5a54 100644
+--- a/uninstall_suse
++++ b/uninstall_suse
+@@ -1,4 +1,4 @@
+-#!/bin/sh 
++#!/bin/bash
+ #
+ # Script to remove the driver(s) from an existing SuSE linux install
+ # 
