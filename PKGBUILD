@@ -5,7 +5,7 @@ pkgrel=2
 pkgdesc="AMD AM4 socket X370 chipset motherboard NVMe/SATA RAID driver (DKMS)"
 arch=('i686' 'x86_64')
 url="https://www.amd.com/en/support/chipsets/amd-socket-am4/x370"
-license=('GPL2')
+license=('LicenseRef-RAIDCore')
 depends=('dkms')
 optdepends=('linux-headers: build the module for linux'
             'linux-lts-headers: build the module for linux-lts')
@@ -140,6 +140,13 @@ package() {
     local dest="${pkgdir}"/usr/src/${_pkgbase}-${pkgver}
 
     install -Dm644 dkms.conf "${dest}"/dkms.conf
+    # LICENSE_SDK covers the binary blob; the source license is each file's header.
+    {
+        cat driver_sdk/LICENSE_SDK
+        echo
+        sed -n '1,/\*\//p' driver_sdk/src/rc_init.c
+    } | install -Dm644 /dev/stdin "${pkgdir}"/usr/share/licenses/${pkgname}/LICENSE
+    
     sed -e "s/@_PKGBASE@/${_pkgbase}/" \
         -e "s/@PKGVER@/${pkgver}/" \
         -i "${dest}"/dkms.conf
