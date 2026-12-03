@@ -8,7 +8,9 @@ url="https://www.amd.com/en/support/chipsets/amd-socket-am4/x370"
 license=('LicenseRef-RAIDCore')
 depends=('dkms')
 optdepends=('linux-headers: build the module for linux'
-            'linux-lts-headers: build the module for linux-lts')
+            'linux-lts-headers: build the module for linux-lts'
+            'linux-zen-headers: build the module for linux-zen'
+            'linux-hardened-headers: build the module for linux-hardened')
 # conflicts=("${_pkgbase}")
 # install=${pkgname}.install
 source=('manual://raid_linux_driver_8_01_00_039_public.zip'
