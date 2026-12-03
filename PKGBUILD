@@ -18,6 +18,7 @@ source=('manual://raid_linux_driver_8_01_00_039_public.zip'
         'linux-4.11.patch'
         'linux-4.15.patch'
         'linux-4.17.patch'
+        'linux-4.20.patch'
         'linux-5.0.patch'
         'linux-5.1.patch'
         'linux-5.4.patch'
@@ -50,13 +51,14 @@ source=('manual://raid_linux_driver_8_01_00_039_public.zip'
 md5sums=('f5692d2ef952f8c903af90cdd9eb3ce6'
          '6f78c424353ae927e81bcbfec67afece'
          'f2dc5af74a353ae4cf5d6085e5649fb7'
-         'cb665bb9d1ad7c5d27951439150ef415'
+         '88f2a16493be3a7553514631ebec35ea'
          '551388dfb751d7f2fc601dd9a1310798'
          'b9e83330a60a780035c0fa6050d7dc09'
          'c81d128d2120872f05a97b19534bcefd'
+         'd994444c87014367ec5ad8d264a41a8a'
          '2d8115dc8c2c96469e25f7827659b01b'
          '57155745cfe883f606771c84f02c1dee'
-         'b789d0d2d4a86938747a946a9113815e'
+         '71451465074b1121a2dc9ea2f4386336'
          'f874202544e9c9604f822e5bb9d99bff'
          'cff146da0170afd8a328c10441544b38'
          'e7aa6381f60a531f46ac5b6001fabd88'
@@ -68,7 +70,7 @@ md5sums=('f5692d2ef952f8c903af90cdd9eb3ce6'
          '4d5cbb1c85d9df146fb5d063df39cd63'
          '6635fd9f276974dbdd278227520f4007'
          '06b15141ca2dbc0b2c716896d3e0d7ba'
-         'c98204dc8ebfbec30e8e5213dc64d86b'
+         '72db01c1b6f82bdc10efa86bbbad3609'
          'd4e87be738ebaeeb0fd7f319f5e711a9'
          'c1300fc6c7ea44b9a4d702546b02e372'
          '57b6fed40f57d3b9cf9a68ca9fb7bb80'
@@ -100,6 +102,7 @@ prepare() {
     patch -Np1 -i ../linux-4.11.patch
     patch -Np1 -i ../linux-4.15.patch
     patch -Np1 -i ../linux-4.17.patch
+    patch -Np1 -i ../linux-4.20.patch
     patch -Np1 -i ../linux-5.0.patch
     patch -Np1 -i ../linux-5.1.patch
     patch -Np1 -i ../linux-5.4.patch

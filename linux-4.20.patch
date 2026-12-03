@@ -1,0 +1,24 @@
+diff --git a/Makefile b/Makefile
+index 230ffe9..f786ae7 100644
+--- a/Makefile
++++ b/Makefile
+@@ -89,7 +89,7 @@ ibanner:
+ 
+ obj-m := rcraid.o
+ 
+-rcraid-objs := rc_init.o rc_msg.o rc_mem_ops.o rc_event.o rc_config.o rcblob.${PLATFORM} \
++rcraid-objs := rc_init.o rc_msg.o rc_mem_ops.o rc_event.o rc_config.o rcblob.${PLATFORM}.o \
+ 	       vers.o
+ 
+ .PHONY:	$(obj)/vers.c
+@@ -98,6 +98,8 @@ $(obj)/vers.c:
+ 
+ # hack to avoid warning about missing .rcblob.cmd file when modpost tries to
+ # find all the sources
+-.PHONY: $(obj)/rcblob.${PLATFORM}
+-$(obj)/rcblob.${PLATFORM}:
++# Kbuild 4.20 to 5.18 links only the objects ending in .o: link the blob as one.
++.PHONY: $(obj)/rcblob.${PLATFORM}.o
++$(obj)/rcblob.${PLATFORM}.o:
++	ln -sf `basename $@ .o` $@
+ 	@( echo "cmd_$@ := true"; echo "dep_$@ := \\"; echo "	$@ \\"; echo "" ) > $(obj)/.`basename $@`.cmd

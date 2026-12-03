@@ -1,5 +1,5 @@
 diff --git a/Makefile b/Makefile
-index bc1bdee..3d3f3ce 100644
+index f786ae7..eb5037b 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -57,7 +57,7 @@ PWD    := $(shell pwd)
